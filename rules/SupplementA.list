@@ -1,7 +1,7 @@
 # SupplementA（常用直连补集）：直连补集，由 compile_supplement.py 每日编译生成，请勿手动编辑。
 # 来源：v2fly/domain-list-community data/cn + ACL4SSR 精选表 + DuskWander87 ChinaDirect；双边校验后仅含未被已有判定覆盖的域名规则。
 # 格式：Shadowrocket RULE-SET（DOMAIN-SUFFIX / DOMAIN，无策略，策略由成品 RULE-SET 行指定）。
-# 条数：3132
+# 条数：3134
 DOMAIN,api.blipsandchitz.me
 DOMAIN,ctdsb.clouddiffuse.xyz
 DOMAIN,end-api.shallow.ink
@@ -2119,6 +2119,7 @@ DOMAIN-SUFFIX,qznovelpic.com
 DOMAIN-SUFFIX,qznovelstatic.com
 DOMAIN-SUFFIX,qznovelvod.com
 DOMAIN-SUFFIX,qzwb.com
+DOMAIN-SUFFIX,railshj.com
 DOMAIN-SUFFIX,rainyun.com
 DOMAIN-SUFFIX,rdnsdb.com
 DOMAIN-SUFFIX,realme.net
@@ -2754,6 +2755,7 @@ DOMAIN-SUFFIX,wmupd.com
 DOMAIN-SUFFIX,woaihuoshan.com
 DOMAIN-SUFFIX,wohst8.com
 DOMAIN-SUFFIX,womendedw.com
+DOMAIN-SUFFIX,workbuddy.host
 DOMAIN-SUFFIX,wosaimg.com
 DOMAIN-SUFFIX,woshipm.com
 DOMAIN-SUFFIX,wowgf.com
