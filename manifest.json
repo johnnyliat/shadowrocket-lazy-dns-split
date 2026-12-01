@@ -13,18 +13,18 @@
       "sha256": "f40d19e6466305c83b8121c794839512050d27e581e5180535669a5ef7fcfc34"
     },
     "sr_ad_only.conf": {
-      "lines": 55177,
-      "sha256": "752230497a443ed87df4d87e33143a15c4a06c0894b3f6dd9a1457af37f70963"
+      "lines": 54521,
+      "sha256": "771f5e1ad606c2319bac85d022dd8061a01d7a84f1b8823677f263498eebe611"
     }
   },
   "products": {
     "lazy-dns-ad.conf": {
-      "lines": 55571,
-      "sha256": "ab88ac6c7c25a33fd83014675778da52fac0bf2cc78065a5e5af891979eee26f"
+      "lines": 54915,
+      "sha256": "8d9eb5542184270d31422176f073634401c33bfa71aed2489a6c4b803a851426"
     },
     "lazy-dns.conf": {
       "lines": 439,
-      "sha256": "f47c1137fb2c93f4a171a591f67acfe59f82902bdcd3002d7eef16fd5e28f16c"
+      "sha256": "276214074d110eefddd54495be253a0b66d202e15edc174dcf2be1d44615438e"
     }
   },
   "rules": {
@@ -137,8 +137,8 @@
       "sha256": "4f3600150f9fbad1012cf5dc1df01f4f9ddc92447b4a549bbf6d9d58af3398e8"
     },
     "SupplementA.list": {
-      "lines": 3138,
-      "sha256": "3211979df3cff3e864b46c4bc88c20976823a9cd320d4f54e126f8ac95099708"
+      "lines": 3199,
+      "sha256": "dea09a7eb501365ce06d17e500b8d85d52dd846c37d3deeb50fb4fdbb6b7173b"
     },
     "SupplementAd.list": {
       "lines": 19,
