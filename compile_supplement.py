@@ -112,7 +112,16 @@ MIN_A, MAX_A = 10, 6000
 MAX_DRIFT = 0.40
 # 波动守卫的绝对变化下限：A 层基数变小后（70 条），单日相对波动
 # 40% 只对应约 28 条，属于上游 China 表日常吸收的正常范围，不应
-# 报警；只有相对波动超 40% 且绝对变化超 200 条时才视为疑似上游异常。
+# 报警；只有相对波动超 40% 且绝对变化超 200 条时才进入实质核查。
+# 实质核查分方向：收缩时逐条确认被减旧条目仍由新版直连覆盖承接
+# （上游表扩容导致的合理收缩放行，实质丢失才失败）；扩张时无法用
+# 新版覆盖解释（上游丢覆盖才会让补集暴涨），保持 fail-closed。
+# 收缩核查的容忍量：单日正常流失为 0-1 条（2026-12-03 换源过渡
+# 仅丢 1 条：capcutcdn-us.com 被新版 TikTok 代理表收编，属上游对
+# 字节美国 CDN 的合理改判）；真正的覆盖失效一次丢数百条。容忍量
+# 取 10 条，量级上远高于日常流失、远低于真实故障；超量仍失败，
+# 且丢失的域名全数打印在日志里供核查，不静默放过。
+MAX_LOST_DIRECT = 10
 MIN_DRIFT_ABS = 200
 # P 层与去广告补充只设上限（见文档守卫节）：实测 P 层约 80 条、
 # 去广告补充约 15 条，上限留足余量。
@@ -178,6 +187,34 @@ def read_previous_entries(path):
         if s and not s.startswith("#"):
             out.add(s)
     return out
+
+
+def parse_supplement_line(line):
+    """解析一条补集规则行，返回 (kind, value)；kind 为 suffix/exact。
+    无法解析返回 (None, None)。"""
+    typ, _, value = line.partition(",")
+    typ = typ.strip().upper()
+    value = value.strip().lower()
+    if typ == "DOMAIN-SUFFIX" and value:
+        return ("suffix", value)
+    if typ == "DOMAIN" and value:
+        return ("exact", value)
+    return (None, None)
+
+
+def uncovered_removals(prev_entries, new_entries, coverages):
+    """上一版补集里被本版减掉的条目中，未被新版直连覆盖承接的那些。
+    返回失去直连覆盖的 (kind, value) 列表（无法解析的旧行也计入）；
+    为空表示收缩全部有出处——条目只是换了出处，判定未丢失。"""
+    lost = []
+    for line in sorted(prev_entries - new_entries):
+        kind, value = parse_supplement_line(line)
+        if kind is None:
+            lost.append((None, line.strip()))
+            continue
+        if not any(c.covers_candidate(kind, value) for c in coverages):
+            lost.append((kind, value))
+    return lost
 
 
 RULESET_RE = re.compile(r"^RULE-SET,(https://[^,]+),([^,]+)")
@@ -795,8 +832,33 @@ def main():
         drift = abs(len(layer_a) - prev) / prev
         print(f"A 层波动: 上一版 {prev} -> 本版 {len(layer_a)}（{drift:.0%}）")
         if drift > MAX_DRIFT and abs(len(layer_a) - prev) > MIN_DRIFT_ABS:
-            fail(f"A 层波动 {drift:.0%}（绝对变化 {abs(len(layer_a) - prev)} 条）"
-                 f"超过 {MAX_DRIFT:.0%} 且超 {MIN_DRIFT_ABS} 条，疑似上游异常")
+            if len(layer_a) < prev:
+                # 收缩方向：数量骤变时核查实质——被减掉的旧条目是否仍由新版
+                # 直连覆盖承接。上游直连表扩容（如 2026-12-03 换源后 China 表
+                # 3,766 -> 110,627 行）会让补集合理收缩：条目只是换了出处，
+                # 判定未变；只有实质丢失才算异常。
+                # 手动规则里 ip.cn 一条是 PROXY，但旧补集建表时已排除与手动
+                # 规则重叠的候选，故旧条目不可能落在 ip.cn 之下，此处可与
+                # 直连表一起作为"仍直连"的承接方。
+                new_entries = {f"{'DOMAIN-SUFFIX' if k == 'suffix' else 'DOMAIN'},{v}"
+                               for k, v in layer_a}
+                prev_entries = read_previous_entries(out_a)
+                lost = uncovered_removals(prev_entries, new_entries,
+                                          [cov["direct"], cov["manual"]])
+                if len(lost) > MAX_LOST_DIRECT:
+                    sample = ", ".join(f"{k},{v}" for k, v in lost[:10])
+                    fail(f"A 层波动 {drift:.0%}（绝对变化 {abs(len(layer_a) - prev)} 条）"
+                         f"超过 {MAX_DRIFT:.0%} 且超 {MIN_DRIFT_ABS} 条，"
+                         f"且 {len(lost)} 条旧直连域失去直连覆盖（如 {sample}），疑似上游异常")
+                lost_list = ", ".join(f"{k},{v}" for k, v in lost) or "无"
+                print(f"A 层波动虽超阈值，但被减的 {len(prev_entries - new_entries)} 条"
+                      f"旧条目中仅 {len(lost)} 条失去直连覆盖（{lost_list}），"
+                      f"在容忍量 {MAX_LOST_DIRECT} 条内，其余全部仍由新版直连覆盖承接，通过")
+            else:
+                # 扩张方向无法用新版覆盖解释（上游丢覆盖才会让补集暴涨），
+                # 保持 fail-closed，等人工确认。
+                fail(f"A 层波动 {drift:.0%}（绝对变化 {abs(len(layer_a) - prev)} 条）"
+                     f"超过 {MAX_DRIFT:.0%} 且超 {MIN_DRIFT_ABS} 条，疑似上游异常")
     for kind, value in layer_p:
         if kind not in ("suffix", "exact") or not validate_domain_value(value):
             fail(f"P 层补集出现非法条目: {kind},{value}")

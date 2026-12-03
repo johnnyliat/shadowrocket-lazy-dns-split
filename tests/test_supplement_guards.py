@@ -176,5 +176,70 @@ class TestContradictionReport(unittest.TestCase):
         self.assertEqual(full, [("exact", "a.example.com", "ACL4SSR", "example.com")])
 
 
+class TestParseSupplementLine(unittest.TestCase):
+    def test_suffix_and_exact(self):
+        self.assertEqual(cs.parse_supplement_line("DOMAIN-SUFFIX,example.com"),
+                         ("suffix", "example.com"))
+        self.assertEqual(cs.parse_supplement_line("DOMAIN,example.com"),
+                         ("exact", "example.com"))
+
+    def test_case_and_whitespace(self):
+        self.assertEqual(cs.parse_supplement_line("domain-suffix, Example.COM "),
+                         ("suffix", "example.com"))
+
+    def test_unparseable(self):
+        self.assertEqual(cs.parse_supplement_line("IP-CIDR,1.2.3.0/24"), (None, None))
+        self.assertEqual(cs.parse_supplement_line("DOMAIN-SUFFIX,"), (None, None))
+        self.assertEqual(cs.parse_supplement_line("garbage"), (None, None))
+
+
+class TestUncoveredRemovals(unittest.TestCase):
+    def _cov(self, suffixes=(), exacts=(), keywords=()):
+        cov = cs.Coverage()
+        cov.suffixes.update(suffixes)
+        cov.exacts.update(exacts)
+        cov.keywords.update(keywords)
+        return cov
+
+    def test_removed_covered_by_parent_suffix_is_kept(self):
+        # 换源场景的缩影：旧补集条目被新版 China 表的父后缀承接。
+        prev = {"DOMAIN-SUFFIX,sub.example.com", "DOMAIN-SUFFIX,other.org"}
+        new = {"DOMAIN-SUFFIX,other.org"}
+        direct = self._cov(["example.com"])
+        self.assertEqual(cs.uncovered_removals(prev, new, [direct]), [])
+
+    def test_removed_covered_by_exact_or_keyword_is_kept(self):
+        prev = {"DOMAIN,a.example.com", "DOMAIN,myexample.net"}
+        new = set()
+        direct = self._cov(exacts=["a.example.com"], keywords=["example"])
+        self.assertEqual(cs.uncovered_removals(prev, new, [direct]), [])
+
+    def test_removed_covered_by_second_coverage_is_kept(self):
+        prev = {"DOMAIN-SUFFIX,bank.example"}
+        new = set()
+        direct = self._cov()
+        manual = self._cov(["bank.example"])
+        self.assertEqual(cs.uncovered_removals(prev, new, [direct, manual]), [])
+
+    def test_truly_lost_entry_reported(self):
+        prev = {"DOMAIN-SUFFIX,gone.example", "DOMAIN-SUFFIX,kept.example"}
+        new = {"DOMAIN-SUFFIX,kept.example"}
+        direct = self._cov(["kept.example"])
+        self.assertEqual(cs.uncovered_removals(prev, new, [direct]),
+                         [("suffix", "gone.example")])
+
+    def test_no_removals_is_empty(self):
+        prev = {"DOMAIN-SUFFIX,a.com"}
+        new = {"DOMAIN-SUFFIX,a.com", "DOMAIN-SUFFIX,b.com"}
+        self.assertEqual(cs.uncovered_removals(prev, new, [self._cov()]), [])
+
+    def test_unparseable_old_line_counts_as_lost(self):
+        prev = {"DOMAIN-SUFFIX,a.com", "IP-CIDR,1.2.3.0/24"}
+        new = {"DOMAIN-SUFFIX,a.com"}
+        lost = cs.uncovered_removals(prev, new, [self._cov(["a.com"])])
+        self.assertEqual(len(lost), 1)
+        self.assertEqual(lost[0][0], None)
+
+
 if __name__ == "__main__":
     unittest.main()
