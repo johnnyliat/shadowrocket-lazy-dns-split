@@ -5,176 +5,176 @@
       "sha256": "cdadfa2bcfc6aa7245a89f37505aa211e3a1018362874a6f3dbcd2492b54cf33"
     },
     "lazy.conf": {
-      "lines": 346,
-      "sha256": "d2ba9325213aed89debefd3920394b3346cb58a03900a72a81f7a4e5198066c1"
+      "lines": 317,
+      "sha256": "f2a35a96fe58dee737cba2b5a5f3f4311424abca66fcafd40970ac02cb7d97e5"
     },
     "mirrors.txt": {
-      "lines": 44,
-      "sha256": "f40d19e6466305c83b8121c794839512050d27e581e5180535669a5ef7fcfc34"
+      "lines": 51,
+      "sha256": "6805ebe4b95ed1a4638bf3d9c6417bd4aed0d3170cae781af1d6dcdd6a8cb957"
     },
     "sr_ad_only.conf": {
-      "lines": 54521,
-      "sha256": "771f5e1ad606c2319bac85d022dd8061a01d7a84f1b8823677f263498eebe611"
+      "lines": 55252,
+      "sha256": "6a6e0f342ac9107d67ae0dfec49810284858e12c93358714e77c97744de565df"
     }
   },
   "products": {
     "lazy-dns-ad.conf": {
-      "lines": 54915,
-      "sha256": "8d9eb5542184270d31422176f073634401c33bfa71aed2489a6c4b803a851426"
+      "lines": 55617,
+      "sha256": "1744422cecc46dd83548bafbc6ff1619cb6b66598893a330a6cf9ab3db011edf"
     },
     "lazy-dns.conf": {
-      "lines": 439,
-      "sha256": "276214074d110eefddd54495be253a0b66d202e15edc174dcf2be1d44615438e"
+      "lines": 410,
+      "sha256": "3be6217857bfde655467db06856366bafcf3823886c4a3932e9c75920a40cf3b"
     }
   },
   "rules": {
     "AI.list": {
-      "lines": 110,
-      "sha256": "a8101a2e8fdb394621d3a9b7fa10493dc2cac515b98f02342a0d5316764de4ff"
+      "lines": 277,
+      "sha256": "748c8266a5d8c47ff11a2534ac560b55c934d6ce97bc5342cce62ecab07eeb13"
     },
     "Amazon.list": {
-      "lines": 217,
-      "sha256": "79126b64c136d661bdc75239f2df0c35aca22d2255fcd606c9e8dea58a360773"
+      "lines": 286,
+      "sha256": "129bf15f7e8633d7e84b881f7845051c2b5a4e89392b24152fb661ebf22d83de"
     },
     "Apple.list": {
-      "lines": 1893,
-      "sha256": "186eb7d74047c6e53c7240c257b94d8dd043d778752f48ce240d6cd88c4425f3"
+      "lines": 1634,
+      "sha256": "06c9fb36e23bd020ce1a69dd12f032d7da23f4dd92ae1ded24db367499f6cb38"
     },
     "Baidu.list": {
-      "lines": 258,
-      "sha256": "44ead06dac99140e7ebb8ff9df0bee0a38407a80d0f93c4489410cab66591111"
+      "lines": 299,
+      "sha256": "fae80d8e4b93f98dae6060a8a369a468f55bacb253694dce723bc483aaf4fc6b"
     },
     "BiliBili.list": {
-      "lines": 137,
-      "sha256": "319610dfcb4a8fb23a5eec2c8e8280fd156efadc58accb721511060c5839aba1"
+      "lines": 147,
+      "sha256": "aa076b1fde76a6054475442aeaca1d6e18b45e387b3fb9cc86763ce6d63b34e9"
     },
     "China.list": {
-      "lines": 3766,
-      "sha256": "776bf96fb775e18bb8e77dc0b2edd14f8d2e224c6850fcc8a38d3266eb5b4f7c"
+      "lines": 110644,
+      "sha256": "95feefa235cee3e2239e1bc3cf6664b4e90edb964cb9c69bb94b07770dae9ec1"
     },
     "Disney.list": {
-      "lines": 181,
-      "sha256": "d9bf07cc3ee114ddf71fc7fcdbb9ee2508d353c8dd268c0ef766d721f5f19c4d"
+      "lines": 250,
+      "sha256": "bb7c4fa947ec4e80184cab2ab4d4be3efea00fa1e403e48d77edf62374c65c86"
     },
     "DouBan.list": {
-      "lines": 10,
-      "sha256": "8e473096cabfb2a23a7823aad25f945d945319758c80e788b5293a9961a1b85d"
+      "lines": 15,
+      "sha256": "574f6eb4d115a5f9233543420d8d1f3b832b5c3fd245b24ada7ae0d7bfc01c13"
     },
     "DouYin.list": {
-      "lines": 21,
-      "sha256": "0242fd7706caaf8c8b1445ba1739937c3db9379be30f1ebad37727d8b4f38922"
+      "lines": 91,
+      "sha256": "708e6d91dd7b535fa3eb1dabffc6a705acc0b53c0a4f0d2b9a535b20bdc64288"
     },
     "Epic.list": {
-      "lines": 22,
-      "sha256": "c8abbfa3c64483f1898e8c382a887ff22dfaaeae602861503f1ead46e45e2ebe"
+      "lines": 27,
+      "sha256": "e53bab8a63214dc5c4b1fc3d6be1840b9b0ee850be0b8d8cb56ec34996c3a6fe"
     },
     "Facebook.list": {
-      "lines": 580,
-      "sha256": "3f1323bede2f5568028917871df037d91411e91ebf3e504d21fcaaca6e02286b"
+      "lines": 599,
+      "sha256": "d0b638b5c6beeb324755ac00580dcdca84ccc129c537bea20dbe8b352680ace7"
     },
     "Game.list": {
-      "lines": 622,
-      "sha256": "60b082a18989288a7e695335c9f2aec134ea8b219ab77e7a6db6bf209f82212c"
+      "lines": 1206,
+      "sha256": "f6fc7dda9929c99526abb654e396f364043fad8282b6bf8896803e11e5179c09"
     },
     "GitHub.list": {
-      "lines": 39,
-      "sha256": "562f3dbbd83613ce08d89610354e2b312a4b886f42f481d756aa591cd48aab75"
+      "lines": 79,
+      "sha256": "3f544c3baf267923d1ee28739eb8cb79a4ba2a28b9d877510410e45e5b0af607"
     },
     "Global.list": {
-      "lines": 36026,
-      "sha256": "ff1b77d7796eef030b0a99f566218f769c6ff8dce25f325a4c6e8f73f869a070"
+      "lines": 29766,
+      "sha256": "5073aa8ea637bccd150a2defb98b184a15a1bd9e1e83a2527496321861b8a86c"
     },
     "Google.list": {
-      "lines": 709,
-      "sha256": "3cf2cdeed74741f2b372af0715468852a9a1f4283fbf35e02de2eaef9db5e04b"
+      "lines": 910,
+      "sha256": "24c0b9c8067eb05210c50ce2985176b7b2cb95b0e3f14383a7de3365a5d55f1e"
     },
     "HBO.list": {
-      "lines": 57,
-      "sha256": "fee16296f60de306ab57252c3a6f968fbe0b23d91f1c4b3a1db9a00e4a7bfe19"
+      "lines": 105,
+      "sha256": "4ad03485c5969c4b3c5a620015a4d441daf196b1b1b72df697aae597c7cdd4a8"
     },
     "Lan.list": {
-      "lines": 151,
-      "sha256": "dac83127aee2b8304b287478f5a0eb3b4d812e914bf608d7a334fac0324faef0"
+      "lines": 146,
+      "sha256": "b6f36c7c23f1f9ac78b9052e3adb48aba05ddbb396841d81337651ed79ccc6e4"
     },
     "Microsoft.list": {
-      "lines": 681,
-      "sha256": "95adeb84acfc912c7b0346f416c3a5e4b229a78c41c175f48e35ef50c2811147"
+      "lines": 785,
+      "sha256": "b71f50d907e9693b772c9b21460186be4c475ef7f11397a92937d08a1c3cc099"
     },
     "NetEaseMusic.list": {
-      "lines": 40,
-      "sha256": "074f9635079fd96f5c50887cf22bae35117a4cb57943b798d913a10a94ae9ec7"
+      "lines": 45,
+      "sha256": "9a086a634b3154f6d5861555050843f00db668a48b30fba09c291013d4b7740d"
     },
     "Netflix.list": {
-      "lines": 1168,
-      "sha256": "c5ff336acdbd25a38a0e990cead1a21aaa992185daba75c0b4f50d2ac80d8d50"
+      "lines": 1180,
+      "sha256": "76934cf20caacd1b5fd6519e728050da83a4624371d06592362cc832dca0fcb5"
     },
     "Nintendo.list": {
-      "lines": 134,
-      "sha256": "e7563567788329d8b322cfa54d94eec7f0f3b6affe97af002d814735bac99054"
+      "lines": 142,
+      "sha256": "7d8be7c53d29957f256c0ffbbf542445b5a1caa756c063218e19787487e0d420"
     },
     "PayPal.list": {
-      "lines": 257,
-      "sha256": "0cd7bd70f9ec31a49a77cc6362b47d72214aa750f1c1331755ead95684b0a34e"
+      "lines": 261,
+      "sha256": "4cc34fb29577d38d5784a24638e16eeaca5f0e323feaf4926af97723f3cdc078"
     },
     "Sina.list": {
-      "lines": 116,
-      "sha256": "e508cda80e4847af4efff8d053c79df21b2387fc57326f73f92108d066eaead1"
+      "lines": 124,
+      "sha256": "57722d912d57159bb8870f0f57624bc10350afa1a1c486fe6fa7217ec41e6867"
     },
     "Sony.list": {
-      "lines": 124,
-      "sha256": "a09240e9600bc5e8ab98e00b4422d57b5b138ce83ed7099d31d1acecd5c06116"
+      "lines": 141,
+      "sha256": "139bfa1d56f179575f95ec34a19295aad5ae5cfb225a24fa242b61c40db7b0b3"
     },
     "Spotify.list": {
-      "lines": 41,
-      "sha256": "b4d297c9d6e02f8d395f56a618379e1786ae3e485bfdb76627a12ba458f895a8"
+      "lines": 51,
+      "sha256": "2fedc25e49e7a271edea6a62451584dcc3efc24d9e5f0c0ebdffc4b07ab1211e"
     },
     "Steam.list": {
-      "lines": 78,
-      "sha256": "aae9c9f6b7f67f8c60269bf2e55cca52675ccddf3462f56ebe6887a6d9522575"
+      "lines": 96,
+      "sha256": "4d33a011ed851dd2c3bfc7c38a8185f8e86e3bdf22bc260a0a05c721b9001215"
     },
     "SteamCN.list": {
-      "lines": 25,
-      "sha256": "4f3600150f9fbad1012cf5dc1df01f4f9ddc92447b4a549bbf6d9d58af3398e8"
+      "lines": 31,
+      "sha256": "a1a6a704f16ad58789a56fc1c520e681c81a14bdd1624eaa32c3a18339ec7fa9"
     },
     "SupplementA.list": {
-      "lines": 3199,
-      "sha256": "dea09a7eb501365ce06d17e500b8d85d52dd846c37d3deeb50fb4fdbb6b7173b"
+      "lines": 77,
+      "sha256": "a5b670bdcf9ca6228e430ea79c75f3ebc7156fd3cb80b5f4bc69566c1730202f"
     },
     "SupplementAd.list": {
       "lines": 19,
       "sha256": "485f4b68db20198cedb90a6cb4647594248d6d6380145e6081e95b2e14439123"
     },
     "SupplementP.list": {
-      "lines": 87,
-      "sha256": "0f6e7be8b0932abe5823674ecb7e29a52d3bfb8a19f7f266fcd412f654acb502"
+      "lines": 83,
+      "sha256": "444a38f3b9ebad16274125f66949aba46ab55d89d5e27a8a279e673ff63bd858"
     },
     "Telegram.list": {
-      "lines": 51,
-      "sha256": "a18eb112131dc959b82b6208756bd8dbd6900b9b8ff9830a5fe1c275575b0f6e"
+      "lines": 66,
+      "sha256": "11b120839ea2adf50520ce2cc99a1234c6ccd521c3e5205993b0cc8d8e4006d6"
     },
     "TikTok.list": {
-      "lines": 45,
-      "sha256": "3ead51d3a31190a17f571b3e7ce79cc9d964ad4c1923344f8fefac07bfefa961"
+      "lines": 77,
+      "sha256": "d5f274ee5aa6c9d580c79d1f270350273de25629b4a0b40e792f1c83a95aaec9"
     },
     "Twitter.list": {
-      "lines": 42,
-      "sha256": "86e072c63e06eb3871140176de0b7ed4746691a52ebc083b506b0d90745a09db"
+      "lines": 51,
+      "sha256": "d1012a24b30187cbcc52c7b338583a324c079f24fc6f92f72a369b15abb18528"
     },
     "WeChat.list": {
-      "lines": 53,
-      "sha256": "66aea00ac4142c4b7ec721715829e1f19c2a5c5a0c70f53b7fa650e4b75da42a"
+      "lines": 359,
+      "sha256": "8fe588472979517714ac4f310b22a1e0d3871298641f8673bcaaaf755db34fb6"
     },
     "XiaoHongShu.list": {
-      "lines": 11,
-      "sha256": "e32d933f36d7ec0b2721f58a5c1996e9809f21f8fa656b94e82e7900ed624ca5"
+      "lines": 25,
+      "sha256": "83d90f1a7e88d2696c4e5e01bea3e3a944bbe57685e68d20c833da1130d0a52a"
     },
     "YouTube.list": {
-      "lines": 200,
-      "sha256": "4dc45d7760e6e53602778a40dbeab1cda8a160a578bb4ac1db93ed39e7785989"
+      "lines": 209,
+      "sha256": "3946e6c80d8770604a07503f163eae8d6ab4f23303f65ffb9f954fc5f7966707"
     },
     "Zhihu.list": {
-      "lines": 15,
-      "sha256": "113ea1129291d28e015c3e463160ac01e2dafd35cbb89ead3bb9249e6b13b925"
+      "lines": 22,
+      "sha256": "4144465b0a9fbdd11c09ec4756a41fab9a72f5e7c99eb4423ed239987ec964ec"
     }
   },
   "scripts": {
@@ -191,8 +191,8 @@
       "sha256": "b3c23600ed1c301a16aa63f0a3600f458ed959d238d73d69754866a904ce8299"
     },
     "compile_supplement.py": {
-      "lines": 854,
-      "sha256": "ca718bffda5580130d1669600cb899d9c9e37f71b12a848bd9a6d1988940f533"
+      "lines": 925,
+      "sha256": "1995dd93cd95eccfbd5f1c7130539a8dae12de39f37cc6aaace44d799d2309f8"
     },
     "patch.py": {
       "lines": 186,
@@ -203,12 +203,12 @@
       "sha256": "7fe319f8ebbb0befe9e7bc3a53a1f54ae520b1105555c304f89d84e477254814"
     },
     "patch_lists.py": {
-      "lines": 153,
-      "sha256": "93bb7cf00cb2eb099742e5a7f10f578a62120a790be773e6fe516820a41e661b"
+      "lines": 156,
+      "sha256": "1bf8bf7e738b85325dbce5ec0a1943f94faa246bbe1bda424cc7c68329392dab"
     },
     "verify_routing.py": {
-      "lines": 672,
-      "sha256": "af1c46cb3f91293f13fc0e683662c60c381d94857faaf9c607a4477da9b3b544"
+      "lines": 678,
+      "sha256": "07e59b7e658f58326bf7e3a5a794a64dc5046455dd3863c93faa2c9411ea4332"
     }
   },
   "tests": {
@@ -225,12 +225,12 @@
       "sha256": "7eaa36a7efbd63bc9b6bc937e01e833ee3404e9619149d93a68855f358ce6494"
     },
     "test_patch_lists.py": {
-      "lines": 139,
-      "sha256": "55dc349a973487cd31345d5ad403402d533dc46f1ba241ca74a8ec9beab7e49c"
+      "lines": 141,
+      "sha256": "21171bd73666fe6258e57a6645d9f160fc97eb75c6ffb794ba9c8103d2da651d"
     },
     "test_supplement_guards.py": {
-      "lines": 180,
-      "sha256": "5703adf713c95a34c76ff5ea272c15a58241d5f97705d5a79ec5afd0790fca6f"
+      "lines": 245,
+      "sha256": "69203b26ac10d14d681cf32488958e1766a173dc2967136806fb9bc186d7a4f9"
     },
     "test_verifier_matcher.py": {
       "lines": 281,

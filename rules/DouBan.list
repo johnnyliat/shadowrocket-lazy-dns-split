@@ -1,10 +1,15 @@
-# Mirror of blackmatrix7/ios_rule_script/master/rule/Shadowrocket/DouBan/DouBan.list, content identical to upstream except ',no-resolve' appended to IP rule lines lacking it (prevents local DNS resolution in Shadowrocket). Auto-synced daily. Source: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Shadowrocket/DouBan/DouBan.list
+# Mirror of SynlenceLab/SynlenceRule/main/Rules/Shadowrocket/DouBan/DouBan.list, content identical to upstream except ',no-resolve' appended to IP rule lines lacking it (prevents local DNS resolution in Shadowrocket). Auto-synced daily. Source: https://raw.githubusercontent.com/SynlenceLab/SynlenceRule/main/Rules/Shadowrocket/DouBan/DouBan.list
 # NAME: DouBan
-# AUTHOR: blackmatrix7
-# REPO: https://github.com/blackmatrix7/ios_rule_script
-# UPDATED: 2025-06-06 09:17:33
+# AUTHOR: SynlenceLab
+# REPO: https://github.com/SynlenceLab/SynlenceRule
+# DESC: 豆瓣
+# ICON: https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/b0/9a/98/b09a9866-2d6c-8201-6a73-9523a8e81f11/AppIcon-0-0-1x_U007emarketing-0-7-0-85-220.png/512x512bb.jpg
+# UPDATED: 2026-10-27
+# UPSTREAM: 2026-10-27
 # DOMAIN-SUFFIX: 3
 # TOTAL: 3
+# SOURCES: dlc, fork, lmfirefly
+
 DOMAIN-SUFFIX,douban.com
 DOMAIN-SUFFIX,douban.fm
 DOMAIN-SUFFIX,doubanio.com

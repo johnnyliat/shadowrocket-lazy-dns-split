@@ -1,11 +1,15 @@
-# Mirror of blackmatrix7/ios_rule_script/master/rule/Shadowrocket/Sina/Sina.list, content identical to upstream except ',no-resolve' appended to IP rule lines lacking it (prevents local DNS resolution in Shadowrocket). Auto-synced daily. Source: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Shadowrocket/Sina/Sina.list
+# Mirror of SynlenceLab/SynlenceRule/main/Rules/Shadowrocket/Sina/Sina.list, content identical to upstream except ',no-resolve' appended to IP rule lines lacking it (prevents local DNS resolution in Shadowrocket). Auto-synced daily. Source: https://raw.githubusercontent.com/SynlenceLab/SynlenceRule/main/Rules/Shadowrocket/Sina/Sina.list
 # NAME: Sina
-# AUTHOR: blackmatrix7
-# REPO: https://github.com/blackmatrix7/ios_rule_script
-# UPDATED: 2025-06-06 09:17:01
-# DOMAIN-KEYWORD: 1
-# DOMAIN-SUFFIX: 107
-# TOTAL: 108
+# AUTHOR: SynlenceLab
+# REPO: https://github.com/SynlenceLab/SynlenceRule
+# DESC: 新浪
+# ICON: https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/85/42/e5/8542e52a-823d-dcd4-8ed0-683a8f37ce94/AppIcon-1x_U007emarketing-0-8-0-85-220-0.png/512x512bb.jpg
+# UPDATED: 2026-12-01
+# UPSTREAM: 2026-10-27
+# DOMAIN-SUFFIX: 112
+# TOTAL: 112
+# SOURCES: acl4ssr, dlc, fork, lmfirefly
+
 DOMAIN-SUFFIX,001wifi.com
 DOMAIN-SUFFIX,1kapp.com
 DOMAIN-SUFFIX,4sender.com
@@ -35,6 +39,7 @@ DOMAIN-SUFFIX,kanyouxi.cn
 DOMAIN-SUFFIX,kanyouxi.com
 DOMAIN-SUFFIX,kanyouxi.com.cn
 DOMAIN-SUFFIX,kanyouxi.tv
+DOMAIN-SUFFIX,krcom.cn
 DOMAIN-SUFFIX,leju.com
 DOMAIN-SUFFIX,maileds.com
 DOMAIN-SUFFIX,miaopai.com
@@ -50,6 +55,7 @@ DOMAIN-SUFFIX,sc2yun.com
 DOMAIN-SUFFIX,senderline.com
 DOMAIN-SUFFIX,senderline.net
 DOMAIN-SUFFIX,simadata.cn
+DOMAIN-SUFFIX,sina
 DOMAIN-SUFFIX,sina.cn
 DOMAIN-SUFFIX,sina.com
 DOMAIN-SUFFIX,sina.com.cn
@@ -101,16 +107,18 @@ DOMAIN-SUFFIX,wbimg.cn
 DOMAIN-SUFFIX,wbimg.com
 DOMAIN-SUFFIX,wbimg.com.cn
 DOMAIN-SUFFIX,wcdn.cn
+DOMAIN-SUFFIX,weibo
+DOMAIN-SUFFIX,weibo.cn
+DOMAIN-SUFFIX,weibo.com
 DOMAIN-SUFFIX,weibo.com.cn
 DOMAIN-SUFFIX,weibo.tv
 DOMAIN-SUFFIX,weibocdn.cn
+DOMAIN-SUFFIX,weibocdn.com
+DOMAIN-SUFFIX,weibopay.com
 DOMAIN-SUFFIX,weiboums.com
 DOMAIN-SUFFIX,weipan.cn
 DOMAIN-SUFFIX,weipan.com.cn
 DOMAIN-SUFFIX,xhaiwai.com
 DOMAIN-SUFFIX,xiaoka.tv
+DOMAIN-SUFFIX,xn--9krt00a
 DOMAIN-SUFFIX,yangfan.org.cn
-DOMAIN-SUFFIX,weibo.cn
-DOMAIN-SUFFIX,weibo.com
-DOMAIN-SUFFIX,weibocdn.com
-DOMAIN-KEYWORD,weibo

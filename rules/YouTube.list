@@ -1,13 +1,20 @@
-# Mirror of blackmatrix7/ios_rule_script/master/rule/Shadowrocket/YouTube/YouTube.list, content identical to upstream except ',no-resolve' appended to IP rule lines lacking it (prevents local DNS resolution in Shadowrocket). Auto-synced daily. Source: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Shadowrocket/YouTube/YouTube.list
+# Mirror of SynlenceLab/SynlenceRule/main/Rules/Shadowrocket/YouTube/YouTube.list, content identical to upstream except ',no-resolve' appended to IP rule lines lacking it (prevents local DNS resolution in Shadowrocket). Auto-synced daily. Source: https://raw.githubusercontent.com/SynlenceLab/SynlenceRule/main/Rules/Shadowrocket/YouTube/YouTube.list
 # NAME: YouTube
-# AUTHOR: blackmatrix7
-# REPO: https://github.com/blackmatrix7/ios_rule_script
-# UPDATED: 2025-06-06 09:15:10
-# DOMAIN-KEYWORD: 1
+# AUTHOR: SynlenceLab
+# REPO: https://github.com/SynlenceLab/SynlenceRule
+# DESC: YouTube 相关域名与 IP规则
+# ICON: https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/8a/4f/e2/8a4fe2b3-3b8d-ff90-7a34-fadbf2f39c3d/logo_youtube_2024_q4_color-0-0-1x_U007emarketing-0-0-0-7-0-0-0-85-220.png/512x512bb.jpg
+# UPDATED: 2026-12-02
+# UPSTREAM: 2026-11-21
+# DOMAIN: 1
 # DOMAIN-SUFFIX: 179
+# DOMAIN-WILDCARD: 3
 # IP-CIDR: 3
 # USER-AGENT: 7
-# TOTAL: 190
+# TOTAL: 193
+# SOURCES: acl4ssr, dlc, fork, lmfirefly
+
+DOMAIN,yt3.googleusercontent.com
 DOMAIN-SUFFIX,ggpht.cn
 DOMAIN-SUFFIX,ggpht.com
 DOMAIN-SUFFIX,googlevideo.com
@@ -187,7 +194,9 @@ DOMAIN-SUFFIX,youtubekids.com
 DOMAIN-SUFFIX,youtubemobilesupport.com
 DOMAIN-SUFFIX,yt.be
 DOMAIN-SUFFIX,ytimg.com
-DOMAIN-KEYWORD,youtube
+DOMAIN-WILDCARD,youtube.*
+DOMAIN-WILDCARD,youtube.*.*
+DOMAIN-WILDCARD,youtube.com.*
 USER-AGENT,*YouTubeMusic*
 USER-AGENT,*com.google.ios.youtubemusic*
 USER-AGENT,*youtube*

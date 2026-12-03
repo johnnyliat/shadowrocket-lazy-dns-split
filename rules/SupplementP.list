@@ -1,8 +1,7 @@
 # SupplementP（代理补集）：代理补集，由 compile_supplement.py 每日编译生成，请勿手动编辑。
 # 来源：ACL4SSR ProxyGFWlist/ProxyLite/ProxyMedia + GFWList；双边校验后仅含未被已有判定覆盖的域名规则。
 # 格式：Shadowrocket RULE-SET（DOMAIN-SUFFIX / DOMAIN，无策略，策略由成品 RULE-SET 行指定）。
-# 条数：83
-DOMAIN,api.together.xyz
+# 条数：79
 DOMAIN-SUFFIX,51papaya.com
 DOMAIN-SUFFIX,adultfriendfinder.com
 DOMAIN-SUFFIX,af.edu
@@ -13,7 +12,6 @@ DOMAIN-SUFFIX,authorizeddns.org
 DOMAIN-SUFFIX,authorizeddns.us
 DOMAIN-SUFFIX,bbci.co
 DOMAIN-SUFFIX,bsky.chat
-DOMAIN-SUFFIX,client-api.arkoselabs.com
 DOMAIN-SUFFIX,cmoney.tw
 DOMAIN-SUFFIX,dafahao.com
 DOMAIN-SUFFIX,danmakus.com
@@ -21,11 +19,11 @@ DOMAIN-SUFFIX,dappcdn.com
 DOMAIN-SUFFIX,ddns.info
 DOMAIN-SUFFIX,ddns.me.uk
 DOMAIN-SUFFIX,ddns.mobi
+DOMAIN-SUFFIX,ddns.ms
 DOMAIN-SUFFIX,ddns.name
 DOMAIN-SUFFIX,ddns.net
 DOMAIN-SUFFIX,ddns.us
 DOMAIN-SUFFIX,discovery.com
-DOMAIN-SUFFIX,events.statsigapi.net
 DOMAIN-SUFFIX,featuregates.org
 DOMAIN-SUFFIX,freeddns.com
 DOMAIN-SUFFIX,freeddns.org
@@ -45,7 +43,6 @@ DOMAIN-SUFFIX,japronx.com
 DOMAIN-SUFFIX,japronx.net
 DOMAIN-SUFFIX,japronx.tv
 DOMAIN-SUFFIX,japronx.vip
-DOMAIN-SUFFIX,joox.com
 DOMAIN-SUFFIX,jspm.io
 DOMAIN-SUFFIX,lifesitenews.com
 DOMAIN-SUFFIX,master-insight.com
@@ -57,7 +54,6 @@ DOMAIN-SUFFIX,newrelic.com
 DOMAIN-SUFFIX,ntdtv.org
 DOMAIN-SUFFIX,nxtrace.org
 DOMAIN-SUFFIX,openstreetmap.fr
-DOMAIN-SUFFIX,play-analytics.com
 DOMAIN-SUFFIX,prod.hjholdings.tv
 DOMAIN-SUFFIX,pulsehknews.com
 DOMAIN-SUFFIX,redteago.com

@@ -1,12 +1,16 @@
-# Mirror of blackmatrix7/ios_rule_script/master/rule/Shadowrocket/PayPal/PayPal.list, content identical to upstream except ',no-resolve' appended to IP rule lines lacking it (prevents local DNS resolution in Shadowrocket). Auto-synced daily. Source: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Shadowrocket/PayPal/PayPal.list
+# Mirror of SynlenceLab/SynlenceRule/main/Rules/Shadowrocket/PayPal/PayPal.list, content identical to upstream except ',no-resolve' appended to IP rule lines lacking it (prevents local DNS resolution in Shadowrocket). Auto-synced daily. Source: https://raw.githubusercontent.com/SynlenceLab/SynlenceRule/main/Rules/Shadowrocket/PayPal/PayPal.list
 # NAME: PayPal
-# AUTHOR: blackmatrix7
-# REPO: https://github.com/blackmatrix7/ios_rule_script
-# UPDATED: 2025-06-06 09:16:55
+# AUTHOR: SynlenceLab
+# REPO: https://github.com/SynlenceLab/SynlenceRule
+# DESC: PayPal 相关域名规则
+# UPDATED: 2026-10-27
+# UPSTREAM: 2026-10-27
 # DOMAIN-KEYWORD: 1
 # DOMAIN-SUFFIX: 246
 # USER-AGENT: 1
 # TOTAL: 248
+# SOURCES: dlc, fork
+
 DOMAIN-SUFFIX,account-paypal.info
 DOMAIN-SUFFIX,account-paypal.net
 DOMAIN-SUFFIX,account-paypal.org

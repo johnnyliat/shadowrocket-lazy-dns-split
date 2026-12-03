@@ -1,10 +1,15 @@
-# Mirror of blackmatrix7/ios_rule_script/master/rule/Shadowrocket/Baidu/Baidu.list, content identical to upstream except ',no-resolve' appended to IP rule lines lacking it (prevents local DNS resolution in Shadowrocket). Auto-synced daily. Source: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Shadowrocket/Baidu/Baidu.list
+# Mirror of SynlenceLab/SynlenceRule/main/Rules/Shadowrocket/Baidu/Baidu.list, content identical to upstream except ',no-resolve' appended to IP rule lines lacking it (prevents local DNS resolution in Shadowrocket). Auto-synced daily. Source: https://raw.githubusercontent.com/SynlenceLab/SynlenceRule/main/Rules/Shadowrocket/Baidu/Baidu.list
 # NAME: Baidu
-# AUTHOR: blackmatrix7
-# REPO: https://github.com/blackmatrix7/ios_rule_script
-# UPDATED: 2025-06-06 09:17:01
-# DOMAIN-SUFFIX: 251
-# TOTAL: 251
+# AUTHOR: SynlenceLab
+# REPO: https://github.com/SynlenceLab/SynlenceRule
+# DESC: 百度
+# ICON: https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/75/e7/ad/75e7ad09-3335-11a5-3587-56bca5792d64/AppIcon-0-0-1x_U007epad-0-1-0-0-sRGB-85-220.png/512x512bb.jpg
+# UPDATED: 2026-12-02
+# UPSTREAM: 2026-10-27
+# DOMAIN-SUFFIX: 287
+# TOTAL: 287
+# SOURCES: acl4ssr, dlc, fork, lmfirefly
+
 DOMAIN-SUFFIX,17swan.com
 DOMAIN-SUFFIX,37swan.com
 DOMAIN-SUFFIX,91.com
@@ -14,11 +19,13 @@ DOMAIN-SUFFIX,aicdn.work
 DOMAIN-SUFFIX,aipage.com
 DOMAIN-SUFFIX,aiqicha.cn
 DOMAIN-SUFFIX,aiqicha.com
+DOMAIN-SUFFIX,antpcdn.com
 DOMAIN-SUFFIX,apollo-platform.com
 DOMAIN-SUFFIX,apollo-share.com
 DOMAIN-SUFFIX,apollo.auto
 DOMAIN-SUFFIX,baeapps.com
 DOMAIN-SUFFIX,baetyl.tech
+DOMAIN-SUFFIX,baidu
 DOMAIN-SUFFIX,baidu-1img.cn
 DOMAIN-SUFFIX,baidu-2img.cn
 DOMAIN-SUFFIX,baidu-3img.cn
@@ -118,6 +125,7 @@ DOMAIN-SUFFIX,chuanke.com
 DOMAIN-SUFFIX,cloud-control.top
 DOMAIN-SUFFIX,clouda.com
 DOMAIN-SUFFIX,cloudajs.org
+DOMAIN-SUFFIX,combofin.com
 DOMAIN-SUFFIX,content4ads.com
 DOMAIN-SUFFIX,daoru.in
 DOMAIN-SUFFIX,data-schema.org.cn
@@ -140,9 +148,23 @@ DOMAIN-SUFFIX,dusdn.net
 DOMAIN-SUFFIX,dushifen.com
 DOMAIN-SUFFIX,duurl.cn
 DOMAIN-SUFFIX,duxiaomai.net
+DOMAIN-SUFFIX,duxiaoman-int.com
+DOMAIN-SUFFIX,duxiaoman.com
+DOMAIN-SUFFIX,duxiaomanfintech.com
+DOMAIN-SUFFIX,duxiaomanfund.com
+DOMAIN-SUFFIX,duxiaomantech.com
 DOMAIN-SUFFIX,duxuetang.cn
 DOMAIN-SUFFIX,duxuetang.com
 DOMAIN-SUFFIX,dwz.cn
+DOMAIN-SUFFIX,dxm-cdn.com
+DOMAIN-SUFFIX,dxm-int.com
+DOMAIN-SUFFIX,dxmbaoxian.com
+DOMAIN-SUFFIX,dxmjinr.com
+DOMAIN-SUFFIX,dxmlcf.com
+DOMAIN-SUFFIX,dxmlcfintech.com
+DOMAIN-SUFFIX,dxmpay.com
+DOMAIN-SUFFIX,dxmstatic.com
+DOMAIN-SUFFIX,dxmyqh.com
 DOMAIN-SUFFIX,estrongs.com
 DOMAIN-SUFFIX,eyoubaidu.com
 DOMAIN-SUFFIX,fhldns.cn
@@ -170,6 +192,7 @@ DOMAIN-SUFFIX,jomocdn.net
 DOMAIN-SUFFIX,jomodns.cn
 DOMAIN-SUFFIX,jomodns.com
 DOMAIN-SUFFIX,jomodns.net
+DOMAIN-SUFFIX,jomoxc.com
 DOMAIN-SUFFIX,jpaas.cn
 DOMAIN-SUFFIX,kanduoduo.com.cn
 DOMAIN-SUFFIX,lasmasas.com
@@ -193,9 +216,11 @@ DOMAIN-SUFFIX,openrasp.net.cn
 DOMAIN-SUFFIX,openrasp.org
 DOMAIN-SUFFIX,openrasp.org.cn
 DOMAIN-SUFFIX,paddlepaddle.org.cn
+DOMAIN-SUFFIX,paydxm.com
 DOMAIN-SUFFIX,popincdn.com
 DOMAIN-SUFFIX,pubbcsapp.com
 DOMAIN-SUFFIX,qianqian.com
+DOMAIN-SUFFIX,quyaoya.com
 DOMAIN-SUFFIX,qxllq.com
 DOMAIN-SUFFIX,sanguows.com
 DOMAIN-SUFFIX,searchcraft.cn
@@ -219,6 +244,7 @@ DOMAIN-SUFFIX,webgamehome.com
 DOMAIN-SUFFIX,wenku.in
 DOMAIN-SUFFIX,wshifen.com
 DOMAIN-SUFFIX,wssanguo.com
+DOMAIN-SUFFIX,xdrtc.com
 DOMAIN-SUFFIX,xianfae.com
 DOMAIN-SUFFIX,xiaodutv.cn
 DOMAIN-SUFFIX,xiaodutv.com
@@ -238,6 +264,7 @@ DOMAIN-SUFFIX,yjs-cdn7.com
 DOMAIN-SUFFIX,yjs-cdn8.com
 DOMAIN-SUFFIX,yjs-cdn9.com
 DOMAIN-SUFFIX,yjsops.com
+DOMAIN-SUFFIX,yoojia.com
 DOMAIN-SUFFIX,youyou.com
 DOMAIN-SUFFIX,youyou001.com
 DOMAIN-SUFFIX,yunjiasu-cdn-dnssec.net
@@ -256,3 +283,17 @@ DOMAIN-SUFFIX,yunjiasussl.com
 DOMAIN-SUFFIX,zuoyebang.cc
 DOMAIN-SUFFIX,zuoyebang.com
 DOMAIN-SUFFIX,zybang.com
+DOMAIN-SUFFIX,好123.cn
+DOMAIN-SUFFIX,好123.公司.cn
+DOMAIN-SUFFIX,好123.网络.cn
+DOMAIN-SUFFIX,小度.中国
+DOMAIN-SUFFIX,百度公司.公司.cn
+DOMAIN-SUFFIX,百度公司.网络
+DOMAIN-SUFFIX,百度公司.网络.cn
+DOMAIN-SUFFIX,百度网站.cn
+DOMAIN-SUFFIX,百度网站.中国
+DOMAIN-SUFFIX,百度网站.公司.cn
+DOMAIN-SUFFIX,网址之家.cn
+DOMAIN-SUFFIX,网址之家.中国
+DOMAIN-SUFFIX,网址之家.公司.cn
+DOMAIN-SUFFIX,网址之家.网络.cn
