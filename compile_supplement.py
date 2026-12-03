@@ -4,7 +4,7 @@
 "国内直连" / "国外代理" / "广告追踪"判断融合成自托管规则表，供成品引用。
 
 为什么需要补集:
-  懒人配置的直连名单（blackmatrix7 服务表 + QX China 表）覆盖有限，
+  懒人配置的直连名单（SynlenceLab 服务表）覆盖有限，
   大量常见国内服务不在名单里，只能走 FINAL,PROXY 绕一圈，费流量、速度慢。
   但直接照搬别家的大表会误伤（把外国域名判直连 = 打不开 + DNS 泄露），
   所以本脚本不做"搬运"，做"编译 + 双边校验"。
@@ -102,11 +102,19 @@ DUSK_REJECT_LIST = "Reject.list"
 
 GFWLIST_URL = "https://raw.githubusercontent.com/gfwlist/gfwlist/master/gfwlist.txt"
 
-# 数量守卫：下限/上限留足余量（2026-11-13 实测 A 层 3,047 条），
-# 防的是上游断供/格式剧变，不是卡精确值；波动阈值取 40%（与 NZNL31 同口径）。
-MIN_A, MAX_A = 800, 6000
+# 数量守卫：防的是上游断供/格式剧变，不是卡精确值；波动阈值取 40%（与 NZNL31 同口径）。
+# A 层数量下限 10、上限 6000：下限只拦"编译结果基本为空"（上游拉取或
+# 解析整体失效）。2026-12-03 上游换到 SynlenceLab 后，China 表从 3,766
+# 行扩到 110,627 行，A 层正确规模从 3,195 条缩到 70 条（实测），旧下
+# 限 800 已不符合现实，故随换源下调；上限 6000 不变，仍拦覆盖失效
+# 导致的补集暴涨。
+MIN_A, MAX_A = 10, 6000
 MAX_DRIFT = 0.40
-# P 层与去广告补充只设上限（见文档守卫节）：实测 P 层约 40-60 条、
+# 波动守卫的绝对变化下限：A 层基数变小后（70 条），单日相对波动
+# 40% 只对应约 28 条，属于上游 China 表日常吸收的正常范围，不应
+# 报警；只有相对波动超 40% 且绝对变化超 200 条时才视为疑似上游异常。
+MIN_DRIFT_ABS = 200
+# P 层与去广告补充只设上限（见文档守卫节）：实测 P 层约 80 条、
 # 去广告补充约 15 条，上限留足余量。
 MAX_P, MAX_AD_SUPP = 500, 200
 
@@ -786,8 +794,9 @@ def main():
     if prev:
         drift = abs(len(layer_a) - prev) / prev
         print(f"A 层波动: 上一版 {prev} -> 本版 {len(layer_a)}（{drift:.0%}）")
-        if drift > MAX_DRIFT:
-            fail(f"A 层波动 {drift:.0%} 超过 {MAX_DRIFT:.0%}，疑似上游异常")
+        if drift > MAX_DRIFT and abs(len(layer_a) - prev) > MIN_DRIFT_ABS:
+            fail(f"A 层波动 {drift:.0%}（绝对变化 {abs(len(layer_a) - prev)} 条）"
+                 f"超过 {MAX_DRIFT:.0%} 且超 {MIN_DRIFT_ABS} 条，疑似上游异常")
     for kind, value in layer_p:
         if kind not in ("suffix", "exact") or not validate_domain_value(value):
             fail(f"P 层补集出现非法条目: {kind},{value}")

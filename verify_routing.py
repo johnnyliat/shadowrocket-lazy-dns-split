@@ -337,7 +337,10 @@ ANCHORS = [
     ("netflix.com", None, "PROXY", "PROXY"),
     ("www.netflix.com", None, "PROXY", "PROXY"),
     # 上游本地规则（第 3 组；去广告版里广告表先命中，旧成品亦同）
-    ("litix.io", None, "PROXY", "REJECT"),
+    # 2026-12-03 上游 lazy.conf 换源到 SynlenceLab 时删掉了这 3 条本地规则：
+    # discomax.com / brightline.tv 改由 Global、HBO 表覆盖（仍 PROXY）；
+    # litix.io 无任何表覆盖，退回未知域（GEOIP 预解析裁决），其 DNS 当前无记录。
+    ("litix.io", None, "NEED-IP", "REJECT"),
     ("discomax.com", None, "PROXY", "PROXY"),
     ("brightline.tv", None, "PROXY", "PROXY"),
     # A 层补集代表
@@ -350,7 +353,10 @@ ANCHORS = [
     ("sentry.io", None, "PROXY", "PROXY"),
     ("api.sentry.io", None, "PROXY", "PROXY"),
     ("newrelic.com", None, "PROXY", "PROXY"),
-    ("joox.com", None, "PROXY", "PROXY"),
+    # 2026-12-03 改判直连：SynlenceLab China 表收录 joox.com（腾讯 JOOX，
+    # 解析到腾讯香港节点 AS132203），直连表优先于旧 SupplementP 的代理主张；
+    # 旧 PROXY 来自 SupplementP（ACL4SSR/GFWList 代理源），现已被直连覆盖取代。
+    ("joox.com", None, "DIRECT", "DIRECT"),
     ("bsky.chat", None, "PROXY", "PROXY"),
     ("discovery.com", None, "PROXY", "PROXY"),
     # 去广告样本（基础版不拦截，去广告版拦截）

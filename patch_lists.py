@@ -2,18 +2,14 @@
 """patch_lists.py — 把成品引用的全部规则表同步成本仓库的自托管镜像。
 
 背景（为什么需要这个脚本）:
-  lazy.conf 引用的 Apple / China / Global / WeChat 四张表是 QuantumultX 格式，
-  其 IP 类规则行不带 no-resolve。Shadowrocket 加载这类表后，一个没被任何
-  域名规则命中的域名，会为了匹配这些 IP 规则先被本地解析一次（走配置里的
-  国内 DoH）——境外域名因此在国内解析商处留下查询记录，DNS 泄露检测会因此
-  报出国内 DNS 服务器，代理远端解析被这一步短路。同作者的 Shadowrocket
-  格式同名表虽全带 no-resolve，但只是骨架版（如 Global 仅 211 行 vs QX 版
-  36,025 行），换用会大面积丢失域名分流覆盖。故采用自托管镜像：与上游
-  逐行一致，仅给 IP 类规则行末尾补上 ,no-resolve，其余字节不动。
-  其余 30 张 Shadowrocket 格式的表 IP 规则本就带 no-resolve，镜像时逐行
-  照搬（断言保证零改动）；把它们一并镜像，是为了让客户端取到的每一张表
-  都等于构建时被 check_no_resolve.py 检查过的那一份，上游实时内容的变化
-  不会绕过出厂检查直达客户端。
+  全部 34 张上游规则表均为 Shadowrocket 格式，IP 类规则出厂即带
+  no-resolve（2026-12-03 起上游来源为 SynlenceLab/SynlenceRule，此前
+  是 blackmatrix7/ios_rule_script；旧的 QuantumultX 四张表也随来源
+  切换一并改为 Shadowrocket 格式）。镜像时逐行照搬（断言保证零改动），
+  意义是让客户端取到的每一张表都等于构建时被 check_no_resolve.py
+  检查过的那一份，上游实时内容的变化不会绕过出厂检查直达客户端。
+  仍保留给缺失的 IP 规则补 ,no-resolve 的逻辑作兜底：若某张表上游
+  改版后出现不带 no-resolve 的 IP 规则，镜像时照样补齐，构建不因此失败。
 
 用法: python3 patch_lists.py（无参数，在仓库根目录运行，清单读 mirrors.txt）
 
@@ -24,7 +20,9 @@
   - 补后全表行首 IP 类规则 100% 带精确的独立 no-resolve 修饰符（语法判定，
     不再用子串包含判断；带行内注释或语法畸形的无守卫 IP 行无法安全补丁，
     直接失败等人工确认）；
-  - QX 四张表补上的条数不低于已知下限（上游异常删减即报警）。
+  - 四张结构表（Apple / China / Global / WeChat）的 IP 规则总数不低于
+    下限（上游整段删减 IP 规则即报警；下限约为 2026-12-03 实测总数的
+    八成，允许上游小幅删减：Apple 14、China 15、Global 119、WeChat 77）。
   - 每张表打印与上一版的差异计数（+N/-M），供构建日志追溯上游变化。
 """
 import os
@@ -40,7 +38,11 @@ build_common.set_fail_prefix("PATCH-LISTS FAILED")
 
 BASE = os.path.dirname(os.path.abspath(__file__))
 IP_LINE = re.compile(r"^(IP-CIDR|IP-CIDR6|IP6-CIDR|IP-ASN|GEOIP),", re.I)
-MIN_PATCHED = {"Apple": 13, "China": 21, "Global": 119, "WeChat": 1}
+# 四张结构表 IP 规则总数的下限：上游整段删减 IP 规则即报警。
+# 旧含义是"补上的条数"（QX 表 IP 规则不带 no-resolve 时）；2026-12-03
+# 上游换到 SynlenceLab 后全部 IP 规则出厂即带 no-resolve，补上数为 0，
+# 改为按下限查总数。下限约为换源当日实测总数的八成。
+MIN_IP_RULES = {"Apple": 11, "China": 12, "Global": 95, "WeChat": 61}
 
 
 def fetch(url):
@@ -86,10 +88,11 @@ def build(url, local):
     lines = body.splitlines()
     if len(lines) < 3:
         fail(f"{url} 行数异常: {len(lines)}")
-    out, patched = [], 0
+    out, patched, ip_total = [], 0, 0
     for raw in lines:
         s = raw.strip()
         if IP_LINE.match(s.lstrip("\ufeff")):
+            ip_total += 1
             try:
                 status = ip_rule_guard_status(s)
             except ValueError as e:
@@ -105,8 +108,8 @@ def build(url, local):
             out.append(raw)
     name = os.path.basename(local)
     stem = name[:-5] if name.endswith(".list") else name
-    if stem in MIN_PATCHED and patched < MIN_PATCHED[stem]:
-        fail(f"{name}: 只补上 {patched} 条（下限 {MIN_PATCHED[stem]}），上游格式可能已变化")
+    if stem in MIN_IP_RULES and ip_total < MIN_IP_RULES[stem]:
+        fail(f"{name}: IP 规则只剩 {ip_total} 条（下限 {MIN_IP_RULES[stem]}），上游格式可能已变化")
     if len(out) != len(lines):
         fail(f"{name}: 行数变化 {len(lines)} -> {len(out)}")
     for a, b in zip(lines, out):

@@ -131,7 +131,7 @@ FINAL,PROXY,force-remote-dns
 
 ### 自托管规则镜像
 
-原版懒人配置引用的 **34 张规则表**统一镜像到本仓库 `rules/`，具体上游 URL 和文件映射见 [`mirrors.txt`](mirrors.txt)。其中 Apple、China、Global、WeChat 四张 QuantumultX 格式规则表需要为 IP 规则补齐 `no-resolve`；其余 Shadowrocket 格式规则表逐行照搬（IP 规则本就带 `no-resolve`）。构建时逐行核对镜像与上游的差异（除补齐 `no-resolve` 外不得有其他改动），并记录与上一版的差异供追溯。
+原版懒人配置引用的 **34 张规则表**统一镜像到本仓库 `rules/`，具体上游 URL 和文件映射见 [`mirrors.txt`](mirrors.txt)。34 张表全部为 Shadowrocket 格式，IP 规则出厂即带 `no-resolve`，镜像时逐行照搬。构建时逐行核对镜像与上游的差异（除给缺失的 IP 规则补齐 `no-resolve` 外不得有其他改动），并记录与上一版的差异供追溯。
 
 镜像不是另写一套规则，而是保留上游原有分流内容，先检查再交付给客户端。**它能限制未经本轮构建检查的上游变化直接进入成品，但不意味着上游每条分流判断都经过人工确认。**
 
@@ -239,8 +239,7 @@ flowchart TD
 
 - [Johnshall / Shadowrocket-ADBlock-Rules-Forever](https://github.com/Johnshall/Shadowrocket-ADBlock-Rules-Forever)：懒人配置与去广告规则
 - [LOWERTOP / Shadowrocket](https://github.com/LOWERTOP/Shadowrocket)：原始懒人配置来源
-- [blackmatrix7 / ios_rule_script](https://github.com/blackmatrix7/ios_rule_script)：分流规则表
-- [iab0x00 / ProxyRules](https://github.com/iab0x00/ProxyRules)：AI 等服务规则
+- [SynlenceLab / SynlenceRule](https://github.com/SynlenceLab/SynlenceRule)：分流规则表（2026-12-03 起上游改用该仓库，此前为 blackmatrix7 / ios_rule_script 与 iab0x00 / ProxyRules）
 - [v2fly / domain-list-community](https://github.com/v2fly/domain-list-community)：国内域名数据
 - [ACL4SSR / ACL4SSR](https://github.com/ACL4SSR/ACL4SSR)：直连及代理候选规则
 - [gfwlist / gfwlist](https://github.com/gfwlist/gfwlist)：代理候选数据

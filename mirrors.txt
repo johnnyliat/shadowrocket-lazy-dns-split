@@ -3,42 +3,49 @@
 # 成品引用的规则表必须全部在此清单内；上游新增表时，先把新表加进这里，
 # 否则构建会因「引用了未镜像的表」失败，等人工确认后再放行。
 #
-# QuantumultX 格式四张（IP 规则不带 no-resolve，镜像时补齐）：
-https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/QuantumultX/Apple/Apple.list rules/Apple.list
-https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/QuantumultX/China/China.list rules/China.list
-https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/QuantumultX/Global/Global.list rules/Global.list
-https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/QuantumultX/WeChat/WeChat.list rules/WeChat.list
+# 上游规则表来源：SynlenceLab/SynlenceRule（2026-12-03 起，Johnshall 的
+# lazy.conf 把全部 34 张表从 blackmatrix7/ios_rule_script 换到该仓库，
+# 顺序与策略与之前一致，仍为代理 20、直连 10、代理 2、直连 2）。
+# 全部为 Shadowrocket 格式，IP 类规则出厂即带 no-resolve，镜像时逐行
+# 照搬（断言保证零改动）；镜像的意义是让客户端取到的每一张表都等于
+# 构建时被 check_no_resolve.py 检查过的那一份，上游实时内容的变化
+# 不会绕过出厂检查直达客户端。
 #
-# Shadowrocket 格式（blackmatrix7）：
-https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Shadowrocket/Amazon/Amazon.list rules/Amazon.list
-https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Shadowrocket/Baidu/Baidu.list rules/Baidu.list
-https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Shadowrocket/BiliBili/BiliBili.list rules/BiliBili.list
-https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Shadowrocket/Disney/Disney.list rules/Disney.list
-https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Shadowrocket/DouBan/DouBan.list rules/DouBan.list
-https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Shadowrocket/DouYin/DouYin.list rules/DouYin.list
-https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Shadowrocket/Epic/Epic.list rules/Epic.list
-https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Shadowrocket/Facebook/Facebook.list rules/Facebook.list
-https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Shadowrocket/Game/Game.list rules/Game.list
-https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Shadowrocket/GitHub/GitHub.list rules/GitHub.list
-https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Shadowrocket/Google/Google.list rules/Google.list
-https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Shadowrocket/HBO/HBO.list rules/HBO.list
-https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Shadowrocket/Lan/Lan.list rules/Lan.list
-https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Shadowrocket/Microsoft/Microsoft.list rules/Microsoft.list
-https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Shadowrocket/NetEaseMusic/NetEaseMusic.list rules/NetEaseMusic.list
-https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Shadowrocket/Netflix/Netflix.list rules/Netflix.list
-https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Shadowrocket/Nintendo/Nintendo.list rules/Nintendo.list
-https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Shadowrocket/PayPal/PayPal.list rules/PayPal.list
-https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Shadowrocket/Sina/Sina.list rules/Sina.list
-https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Shadowrocket/Sony/Sony.list rules/Sony.list
-https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Shadowrocket/Spotify/Spotify.list rules/Spotify.list
-https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Shadowrocket/Steam/Steam.list rules/Steam.list
-https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Shadowrocket/SteamCN/SteamCN.list rules/SteamCN.list
-https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Shadowrocket/Telegram/Telegram.list rules/Telegram.list
-https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Shadowrocket/TikTok/TikTok.list rules/TikTok.list
-https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Shadowrocket/Twitter/Twitter.list rules/Twitter.list
-https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Shadowrocket/XiaoHongShu/XiaoHongShu.list rules/XiaoHongShu.list
-https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Shadowrocket/YouTube/YouTube.list rules/YouTube.list
-https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Shadowrocket/Zhihu/Zhihu.list rules/Zhihu.list
+https://raw.githubusercontent.com/SynlenceLab/SynlenceRule/main/Rules/Shadowrocket/Apple/Apple.list rules/Apple.list
+https://raw.githubusercontent.com/SynlenceLab/SynlenceRule/main/Rules/Shadowrocket/China/China.list rules/China.list
+https://raw.githubusercontent.com/SynlenceLab/SynlenceRule/main/Rules/Shadowrocket/Global/Global.list rules/Global.list
+https://raw.githubusercontent.com/SynlenceLab/SynlenceRule/main/Rules/Shadowrocket/WeChat/WeChat.list rules/WeChat.list
 #
-# 其他来源：
-https://raw.githubusercontent.com/iab0x00/ProxyRules/main/Rule/AI.txt rules/AI.list
+# 其余 Shadowrocket 格式表（SynlenceLab）：
+https://raw.githubusercontent.com/SynlenceLab/SynlenceRule/main/Rules/Shadowrocket/Amazon/Amazon.list rules/Amazon.list
+https://raw.githubusercontent.com/SynlenceLab/SynlenceRule/main/Rules/Shadowrocket/Baidu/Baidu.list rules/Baidu.list
+https://raw.githubusercontent.com/SynlenceLab/SynlenceRule/main/Rules/Shadowrocket/BiliBili/BiliBili.list rules/BiliBili.list
+https://raw.githubusercontent.com/SynlenceLab/SynlenceRule/main/Rules/Shadowrocket/Disney/Disney.list rules/Disney.list
+https://raw.githubusercontent.com/SynlenceLab/SynlenceRule/main/Rules/Shadowrocket/DouBan/DouBan.list rules/DouBan.list
+https://raw.githubusercontent.com/SynlenceLab/SynlenceRule/main/Rules/Shadowrocket/DouYin/DouYin.list rules/DouYin.list
+https://raw.githubusercontent.com/SynlenceLab/SynlenceRule/main/Rules/Shadowrocket/Epic/Epic.list rules/Epic.list
+https://raw.githubusercontent.com/SynlenceLab/SynlenceRule/main/Rules/Shadowrocket/Facebook/Facebook.list rules/Facebook.list
+https://raw.githubusercontent.com/SynlenceLab/SynlenceRule/main/Rules/Shadowrocket/Game/Game.list rules/Game.list
+https://raw.githubusercontent.com/SynlenceLab/SynlenceRule/main/Rules/Shadowrocket/GitHub/GitHub.list rules/GitHub.list
+https://raw.githubusercontent.com/SynlenceLab/SynlenceRule/main/Rules/Shadowrocket/Google/Google.list rules/Google.list
+https://raw.githubusercontent.com/SynlenceLab/SynlenceRule/main/Rules/Shadowrocket/HBO/HBO.list rules/HBO.list
+https://raw.githubusercontent.com/SynlenceLab/SynlenceRule/main/Rules/Shadowrocket/Lan/Lan.list rules/Lan.list
+https://raw.githubusercontent.com/SynlenceLab/SynlenceRule/main/Rules/Shadowrocket/Microsoft/Microsoft.list rules/Microsoft.list
+https://raw.githubusercontent.com/SynlenceLab/SynlenceRule/main/Rules/Shadowrocket/NetEaseMusic/NetEaseMusic.list rules/NetEaseMusic.list
+https://raw.githubusercontent.com/SynlenceLab/SynlenceRule/main/Rules/Shadowrocket/Netflix/Netflix.list rules/Netflix.list
+https://raw.githubusercontent.com/SynlenceLab/SynlenceRule/main/Rules/Shadowrocket/Nintendo/Nintendo.list rules/Nintendo.list
+https://raw.githubusercontent.com/SynlenceLab/SynlenceRule/main/Rules/Shadowrocket/PayPal/PayPal.list rules/PayPal.list
+https://raw.githubusercontent.com/SynlenceLab/SynlenceRule/main/Rules/Shadowrocket/Sina/Sina.list rules/Sina.list
+https://raw.githubusercontent.com/SynlenceLab/SynlenceRule/main/Rules/Shadowrocket/Sony/Sony.list rules/Sony.list
+https://raw.githubusercontent.com/SynlenceLab/SynlenceRule/main/Rules/Shadowrocket/Spotify/Spotify.list rules/Spotify.list
+https://raw.githubusercontent.com/SynlenceLab/SynlenceRule/main/Rules/Shadowrocket/Steam/Steam.list rules/Steam.list
+https://raw.githubusercontent.com/SynlenceLab/SynlenceRule/main/Rules/Shadowrocket/SteamCN/SteamCN.list rules/SteamCN.list
+https://raw.githubusercontent.com/SynlenceLab/SynlenceRule/main/Rules/Shadowrocket/Telegram/Telegram.list rules/Telegram.list
+https://raw.githubusercontent.com/SynlenceLab/SynlenceRule/main/Rules/Shadowrocket/TikTok/TikTok.list rules/TikTok.list
+https://raw.githubusercontent.com/SynlenceLab/SynlenceRule/main/Rules/Shadowrocket/Twitter/Twitter.list rules/Twitter.list
+https://raw.githubusercontent.com/SynlenceLab/SynlenceRule/main/Rules/Shadowrocket/XiaoHongShu/XiaoHongShu.list rules/XiaoHongShu.list
+https://raw.githubusercontent.com/SynlenceLab/SynlenceRule/main/Rules/Shadowrocket/YouTube/YouTube.list rules/YouTube.list
+https://raw.githubusercontent.com/SynlenceLab/SynlenceRule/main/Rules/Shadowrocket/Zhihu/Zhihu.list rules/Zhihu.list
+#
+# AI 服务表（SynlenceLab，替代此前的 iab0x00 ProxyRules AI.txt）：
+https://raw.githubusercontent.com/SynlenceLab/SynlenceRule/main/Rules/Shadowrocket/AI/AI.list rules/AI.list

@@ -1,7 +1,7 @@
 """patch_lists 单元测试：镜像补丁语义与失败守卫（下载以夹具替换）。
 
-覆盖：QX 表 IP 规则补 no-resolve、已守卫表零改动、HTML 错误页、
-行数异常、行内注释与语法畸形、QX 补丁数下限、修饰符位置放错、
+覆盖：IP 规则补 no-resolve、已守卫表零改动、HTML 错误页、
+行数异常、行内注释与语法畸形、结构表 IP 规则总数下限、修饰符位置放错、
 与上一版的差异计数、清单解析。网络 I/O 全部以夹具替换，不发真实请求。
 """
 import io
@@ -106,11 +106,13 @@ class TestFailureGuards(PatchListsFixture):
                 "DOMAIN-SUFFIX,b.com\n")
         self.assert_build_fails(body)
 
-    def test_min_patched_floor(self):
-        good = "".join(f"IP-CIDR,10.{i}.0.0/16,Apple\n" for i in range(13))
+    def test_min_ip_rules_floor(self):
+        # 结构表 IP 规则总数下限（2026-12-03 换源后改为查总数，不再查补上数）：
+        # Apple 下限 11，11 条通过、10 条失败。
+        good = "".join(f"IP-CIDR,10.{i}.0.0/16,Apple,no-resolve\n" for i in range(11))
         good += "DOMAIN-SUFFIX,a.com\n"
         self.build_quiet(good, "rules/Apple.list")
-        short = "".join(f"IP-CIDR,10.{i}.0.0/16,Apple\n" for i in range(12))
+        short = "".join(f"IP-CIDR,10.{i}.0.0/16,Apple,no-resolve\n" for i in range(10))
         short += "DOMAIN-SUFFIX,a.com\n"
         self.assert_build_fails(short, "rules/Apple.list")
 
