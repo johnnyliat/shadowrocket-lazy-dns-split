@@ -13,24 +13,24 @@
       "sha256": "6805ebe4b95ed1a4638bf3d9c6417bd4aed0d3170cae781af1d6dcdd6a8cb957"
     },
     "sr_ad_only.conf": {
-      "lines": 55629,
-      "sha256": "fc9fdbcf71c4b88cbe46f02cd088745c188716560b6c9c6ccf5afae5571fe79f"
+      "lines": 55966,
+      "sha256": "d291bb13e6084f0b5e897bab0edaa297f5020c533dd2ef8e5c1f4172e6cddec1"
     }
   },
   "products": {
     "lazy-dns-ad.conf": {
-      "lines": 55994,
-      "sha256": "aa6ad6faba080d948b1806cdf99b25c75276dd13ff274012d435bccfe56eb035"
+      "lines": 56331,
+      "sha256": "62e8053c7742af576b203823547f38a5b48076c2892225831cec4c2f2a3bb137"
     },
     "lazy-dns.conf": {
       "lines": 410,
-      "sha256": "3be6217857bfde655467db06856366bafcf3823886c4a3932e9c75920a40cf3b"
+      "sha256": "eec192b0b6ec60ef131a10b0e9cc213992897ebbb5f18619861562a31ff36417"
     }
   },
   "rules": {
     "AI.list": {
-      "lines": 277,
-      "sha256": "748c8266a5d8c47ff11a2534ac560b55c934d6ce97bc5342cce62ecab07eeb13"
+      "lines": 281,
+      "sha256": "71ed0468011eb8128bf73d1567ed006390fa2b76acd2153885fc3442293c6983"
     },
     "Amazon.list": {
       "lines": 286,
@@ -49,8 +49,8 @@
       "sha256": "aa076b1fde76a6054475442aeaca1d6e18b45e387b3fb9cc86763ce6d63b34e9"
     },
     "China.list": {
-      "lines": 110644,
-      "sha256": "95feefa235cee3e2239e1bc3cf6664b4e90edb964cb9c69bb94b07770dae9ec1"
+      "lines": 110548,
+      "sha256": "0f0fa4505d8284eb3f57069b14e423f8bad7c9b496b9b9333656a591272cad45"
     },
     "Disney.list": {
       "lines": 250,
@@ -137,16 +137,16 @@
       "sha256": "a1a6a704f16ad58789a56fc1c520e681c81a14bdd1624eaa32c3a18339ec7fa9"
     },
     "SupplementA.list": {
-      "lines": 77,
-      "sha256": "a5b670bdcf9ca6228e430ea79c75f3ebc7156fd3cb80b5f4bc69566c1730202f"
+      "lines": 74,
+      "sha256": "71b026648d6c2909c6f45352a67fced32281bac30743a3e4cda28c1a0f107a6f"
     },
     "SupplementAd.list": {
       "lines": 19,
       "sha256": "485f4b68db20198cedb90a6cb4647594248d6d6380145e6081e95b2e14439123"
     },
     "SupplementP.list": {
-      "lines": 83,
-      "sha256": "444a38f3b9ebad16274125f66949aba46ab55d89d5e27a8a279e673ff63bd858"
+      "lines": 86,
+      "sha256": "15a9713da4e0dd23a3b6564f9790cbf5c7d0c3795fcabb9a24b244fe5c657ca3"
     },
     "Telegram.list": {
       "lines": 66,

@@ -1,7 +1,7 @@
 # SupplementP（代理补集）：代理补集，由 compile_supplement.py 每日编译生成，请勿手动编辑。
 # 来源：ACL4SSR ProxyGFWlist/ProxyLite/ProxyMedia + GFWList；双边校验后仅含未被已有判定覆盖的域名规则。
 # 格式：Shadowrocket RULE-SET（DOMAIN-SUFFIX / DOMAIN，无策略，策略由成品 RULE-SET 行指定）。
-# 条数：79
+# 条数：82
 DOMAIN-SUFFIX,51papaya.com
 DOMAIN-SUFFIX,adultfriendfinder.com
 DOMAIN-SUFFIX,af.edu
@@ -56,6 +56,7 @@ DOMAIN-SUFFIX,nxtrace.org
 DOMAIN-SUFFIX,openstreetmap.fr
 DOMAIN-SUFFIX,prod.hjholdings.tv
 DOMAIN-SUFFIX,pulsehknews.com
+DOMAIN-SUFFIX,qgcmz.com
 DOMAIN-SUFFIX,redteago.com
 DOMAIN-SUFFIX,sentry.io
 DOMAIN-SUFFIX,shanghainationalparty.com
@@ -75,8 +76,10 @@ DOMAIN-SUFFIX,twitch-ext.rootonline.de
 DOMAIN-SUFFIX,ubddns.org
 DOMAIN-SUFFIX,unblock.cn.com
 DOMAIN-SUFFIX,unun.dev
+DOMAIN-SUFFIX,waifulabs.com
 DOMAIN-SUFFIX,wiki.cnitter.com
 DOMAIN-SUFFIX,womany.net
+DOMAIN-SUFFIX,xn--tiq30f9x7a5ym3tz.com
 DOMAIN-SUFFIX,yb.uncn.jp
 DOMAIN-SUFFIX,youversionapi.com
 DOMAIN-SUFFIX,yuanming.net
