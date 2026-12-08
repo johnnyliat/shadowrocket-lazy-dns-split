@@ -13,14 +13,14 @@
       "sha256": "6805ebe4b95ed1a4638bf3d9c6417bd4aed0d3170cae781af1d6dcdd6a8cb957"
     },
     "sr_ad_only.conf": {
-      "lines": 56669,
-      "sha256": "9e543fec06f8b281f216cc8ae9bdfc6740cbf4cfe093503f55897cefbdde6f80"
+      "lines": 57022,
+      "sha256": "d7eebef7233d7eef9a17405347a28b5fbed069b0c9a3b0703ccf4363730be794"
     }
   },
   "products": {
     "lazy-dns-ad.conf": {
-      "lines": 57034,
-      "sha256": "354ea6ac7f33b5279f0d610b0a7c3328ec9f048735c8dfbf8236abcc782208ba"
+      "lines": 57387,
+      "sha256": "8da47cb80d00044a47a478df7fb645acd48a2b1761bc29fd4abf0d5b19b6b037"
     },
     "lazy-dns.conf": {
       "lines": 410,
