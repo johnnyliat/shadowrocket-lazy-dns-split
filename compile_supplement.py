@@ -53,6 +53,9 @@
   预解析，判定正确性不受影响），待人工审核后加入清单。P 层丢弃全部
   单标签条目（见 P 层小节）。
   差异日志：每次构建打印三张补集相对上一版的增减条目，供构建日志追溯。
+  变化报告：每次构建顺带写 supplement-report.md（仓库根目录）：三张补集
+  的条数、相对上一版的增减、实质丢失清单、手动规则重叠检查；输出确定
+  （全部列表排序，不含时间戳），输入不变则逐字节不变，不会无故触发提交。
 
 丢弃（计数并报告，不静默）:
   - regexp: 条目：Shadowrocket 规则表表达不了正则；
@@ -322,6 +325,7 @@ def load_earlier_coverage(lazy_path, ad_path, custom_path, manifest_path, rules_
     这份覆盖算，算的是"成品实际已有判定"，不是某个源的理论覆盖。"""
     mirrors = load_mirrors(manifest_path)
     direct, proxy, manual, local, ad = Coverage(), Coverage(), Coverage(), Coverage(), Coverage()
+    local_direct, local_proxy = Coverage(), Coverage()
     policies = {}
     section = None
     for raw in open(lazy_path, encoding="utf-8"):
@@ -336,6 +340,15 @@ def load_earlier_coverage(lazy_path, ad_path, custom_path, manifest_path, rules_
             policies[m.group(1)] = m.group(2).strip().upper()
         elif not s.startswith(("GEOIP,", "FINAL,")):
             local.add_line(s)
+            # 域名型本地规则按策略分桶，供手动规则重叠检查用；非域名型
+            # （USER-AGENT / URL-REGEX / AND / OR 等）只进通用 local 桶。
+            head, _, tail = s.rpartition(",")
+            if tail.strip().upper() in ("DIRECT", "PROXY"):
+                typ = head.split(",", 1)[0].strip().upper()
+                if typ in ("DOMAIN", "DOMAIN-SUFFIX", "DOMAIN-KEYWORD",
+                           "DOMAIN-WILDCARD", "HOST", "HOST-SUFFIX", "HOST-KEYWORD"):
+                    (local_direct if tail.strip().upper() == "DIRECT"
+                     else local_proxy).add_line(s)
     if len(policies) != len(mirrors):
         fail(f"上游 RULE-SET 数 {len(policies)} 与 mirrors.txt 清单 {len(mirrors)} 不一致")
     for url, policy in policies.items():
@@ -370,7 +383,8 @@ def load_earlier_coverage(lazy_path, ad_path, custom_path, manifest_path, rules_
     if not direct.suffixes or not proxy.suffixes:
         fail("直连/代理覆盖为空，镜像解析可能已失效")
     return {"direct": direct, "proxy": proxy, "manual": manual,
-            "local": local, "ad": ad}
+            "local": local, "ad": ad,
+            "local_direct": local_direct, "local_proxy": local_proxy}
 
 
 # ---------------- v2fly domain-list-community 解析 ----------------
@@ -612,6 +626,162 @@ def contradiction_report(proxy_tagged, direct_cov, proxy_side_cov, manual_cov):
     return sorted(full), sorted(partial)
 
 
+def render_rule_line(kind, value):
+    """把 (kind, value) 渲染回补集规则行；kind 为 None 时 value 已是原文
+    （uncovered_removals 里无法解析的旧行）。"""
+    if kind is None:
+        return value
+    return f"{'DOMAIN-SUFFIX' if kind == 'suffix' else 'DOMAIN'},{value}"
+
+
+def manual_overlap_check(custom_path, cov):
+    """逐条检查 custom-rules.txt 的手动规则是否已被上游覆盖。
+    只对照上游判定（直连表 / 代理表 / 去广告表 / 上游本地规则），不含
+    手动规则自身。返回 [(规则原文, 类型, 结论, 说明)]，按规则原文排序。
+    结论：冗余（上游已给相同判定）/ 与上游相反（上游给了相反判定，手
+    动规则特意翻转）/ 上游无收录（只有手动规则在管）/ 仅去广告覆盖 /
+    上游本地规则已覆盖 / 上游两边都收录 / 不在检查内（IP 规则）。
+    覆盖判定只看有没有收录，不看规则表顺序：同一域名同时被直连表与
+    代理表收录时，上游实际判定由成品顺序决定，本检查只报告收录情况，
+    结论记为"上游两边都收录"。关键字规则不参与后缀覆盖比对（与 v2rayN
+    交叉验证同口径），只看上游关键字集合里有没有同一个关键字。"""
+    rows = []
+    if not os.path.exists(custom_path):
+        return rows
+    for raw in open(custom_path, encoding="utf-8"):
+        s = raw.strip()
+        if not s or s.startswith("#"):
+            continue
+        parts = [x.strip() for x in s.split(",")]
+        typ = parts[0].upper()
+        if typ in ("IP-CIDR", "IP-CIDR6", "IP6-CIDR"):
+            rows.append((s, "IP", "不在检查内", "IP 规则不在域名覆盖检查内"))
+            continue
+        if typ not in ("DOMAIN", "DOMAIN-SUFFIX", "DOMAIN-KEYWORD") or len(parts) != 3:
+            # load_earlier_coverage 已校验过格式，这里只做防御：格式不对
+            # 的行不进报告、不拦截（构建失败由 load_earlier_coverage 负责）。
+            continue
+        value = parts[1].lower()
+        policy = parts[2].upper()
+        if typ == "DOMAIN-SUFFIX":
+            kind, label = "suffix", "后缀"
+        elif typ == "DOMAIN":
+            kind, label = "exact", "精确"
+        else:
+            kind, label = "keyword", "关键字"
+        if kind == "keyword":
+            in_direct = (value in cov["direct"].keywords
+                         or value in cov["local_direct"].keywords)
+            in_proxy = (value in cov["proxy"].keywords
+                        or value in cov["local_proxy"].keywords)
+            in_ad = value in cov["ad"].keywords
+            in_local = value in cov["local"].keywords
+        else:
+            in_direct = (cov["direct"].covers_candidate(kind, value)
+                         or cov["local_direct"].covers_candidate(kind, value))
+            in_proxy = (cov["proxy"].covers_candidate(kind, value)
+                        or cov["local_proxy"].covers_candidate(kind, value))
+            in_ad = cov["ad"].covers_candidate(kind, value)
+            in_local = cov["local"].covers_candidate(kind, value)
+        same = in_direct if policy == "DIRECT" else in_proxy
+        opposite = in_proxy if policy == "DIRECT" else in_direct
+        other = "代理" if policy == "DIRECT" else "直连"
+        if same and opposite:
+            verdict, note = "上游两边都收录", "直连与代理表都收录了它，上游实际判定由成品顺序决定"
+        elif same:
+            verdict, note = "冗余", f"上游{'直连' if policy == 'DIRECT' else '代理'}已覆盖"
+        elif opposite:
+            verdict, note = "与上游相反", f"上游走{other}，手动翻为{policy}"
+        elif in_ad:
+            verdict, note = "仅去广告覆盖", "上游去广告表已收录；手动规则排在去广告组之前，仍生效"
+        elif in_local:
+            verdict, note = "上游本地规则已覆盖", "上游本地规则已覆盖（非域名型规则，策略未细分）"
+        else:
+            verdict, note = "上游无收录", "只有手动规则在管"
+        rows.append((s, label, verdict, note))
+    rows.sort(key=lambda r: r[0])
+    return rows
+
+
+def build_supplement_report(layer_a, layer_p, layer_ad,
+                            prev_a, prev_p, prev_ad, lost, manual_rows):
+    """生成 supplement-report.md 文本。
+    prev_* 为上一版条目集合或 None（文件不存在即首轮）；lost 为
+    uncovered_removals() 的结果（A 层被减条目中失去直连覆盖的）；
+    manual_rows 为 manual_overlap_check() 的结果。
+    输出确定：全部列表排序，不含时间戳与机器相关信息；输入不变则
+    输出逐字节不变。"""
+    from collections import Counter
+
+    def diff_section(title, entries, prev):
+        lines = [f"### {title}"]
+        if prev is None:
+            lines.append("上一版不存在（首轮），无对比。")
+            return lines
+        new = {render_rule_line(k, v) for k, v in entries}
+        added, removed = sorted(new - prev), sorted(prev - new)
+        lines.append(f"变化：+{len(added)} / -{len(removed)}")
+        if added:
+            lines.append("新增：")
+            lines.extend(f"- {x}" for x in added)
+        if removed:
+            lines.append("删掉：")
+            lines.extend(f"- {x}" for x in removed)
+        if not added and not removed:
+            lines.append("无变化。")
+        return lines
+
+    out = [
+        "# 补集变化报告",
+        "",
+        "由 compile_supplement.py 每日编译生成，请勿手动编辑。",
+        "内容为本次构建的事实记录：条数、相对上一版的增减、实质丢失、手动规则重叠检查。",
+        "上一版指构建前 rules/ 下已提交的补集文件。",
+        "",
+        "## 条数",
+        "",
+        "| 补集 | 条数 |",
+        "|---|---:|",
+        f"| SupplementA（直连补集） | {len(layer_a)} |",
+        f"| SupplementP（代理补集） | {len(layer_p)} |",
+        f"| SupplementAd（去广告补充） | {len(layer_ad)} |",
+        "",
+        "## 相对上一版",
+        "",
+    ]
+    out.extend(diff_section("SupplementA", layer_a, prev_a))
+    out.append("")
+    out.extend(diff_section("SupplementP", layer_p, prev_p))
+    out.append("")
+    out.extend(diff_section("SupplementAd", layer_ad, prev_ad))
+    out.append("")
+    out.append("## 实质丢失（A 层被减条目中失去直连覆盖的）")
+    out.append("")
+    if lost:
+        out.extend(f"- {render_rule_line(k, v)}" for k, v in lost)
+    else:
+        out.append("无。")
+    out.append("")
+    out.append("## 手动规则重叠检查")
+    out.append("")
+    out.append("逐条对照上游判定（直连表 / 代理表 / 去广告表 / 上游本地规则），不含手动规则自身。")
+    out.append("")
+    if not manual_rows:
+        out.append("无手动规则。")
+    else:
+        counts = Counter(v for _, _, v, _ in manual_rows)
+        order = ["冗余", "与上游相反", "上游无收录", "仅去广告覆盖",
+                 "上游本地规则已覆盖", "上游两边都收录", "不在检查内"]
+        summary = "、".join(f"{v} {counts[v]} 条" for v in order if counts.get(v))
+        out.append(f"合计 {len(manual_rows)} 条：{summary}。")
+        out.append("")
+        out.append("| 手动规则 | 类型 | 结论 | 说明 |")
+        out.append("|---|---|---|---|")
+        for rule, label, verdict, note in manual_rows:
+            out.append(f"| `{rule.replace('|', '\\\\|')}` | {label} | {verdict} | {note} |")
+    return "\n".join(out) + "\n"
+
+
 def read_previous(path):
     """读上一版已提交的补集表，返回条数（文件不存在 -> None，首轮跳过波动检查）。"""
     if not os.path.exists(path):
@@ -632,6 +802,8 @@ def main():
     ap.add_argument("--rules-dir", default=os.path.join(BASE, "rules"))
     ap.add_argument("--custom", default=os.path.join(BASE, "custom-rules.txt"))
     ap.add_argument("--manifest", default=os.path.join(BASE, "mirrors.txt"))
+    ap.add_argument("--report-path",
+                    default=os.path.join(BASE, "supplement-report.md"))
     args = ap.parse_args()
 
     cov = load_earlier_coverage(args.lazy, args.ad, args.custom,
@@ -877,6 +1049,23 @@ def main():
     if len(layer_ad) > MAX_AD_SUPP:
         fail(f"去广告补充数量 {len(layer_ad)} 超过上限 {MAX_AD_SUPP}")
 
+    # ---- 补集变化报告（只记录事实；构建失败时不写）----
+    # 上一版文件必须在写出前读（写出后就被新版覆盖了）；实质丢失每次都算，
+    # 不只在波动超阈值时算——报告要的是事实，不是只在报警时才有的附带品。
+    out_a = os.path.join(args.rules_dir, "SupplementA.list")
+    out_p = os.path.join(args.rules_dir, "SupplementP.list")
+    out_ad = os.path.join(args.rules_dir, "SupplementAd.list")
+    prev_a = read_previous_entries(out_a)
+    prev_p = read_previous_entries(out_p)
+    prev_ad = read_previous_entries(out_ad)
+    new_a = {render_rule_line(k, v) for k, v in layer_a}
+    lost_all = (uncovered_removals(prev_a, new_a, [cov["direct"], cov["manual"]])
+                if prev_a is not None else [])
+    manual_rows = manual_overlap_check(args.custom, cov)
+    report_text = build_supplement_report(layer_a, layer_p, layer_ad,
+                                          prev_a, prev_p, prev_ad,
+                                          lost_all, manual_rows)
+
     # ---- 写出（全部校验通过后才写，原子替换）----
     def render(entries, title, kind_label, sources):
         lines = [
@@ -909,16 +1098,16 @@ def main():
     atomic_write_text(out_a, render(layer_a, "SupplementA（常用直连补集）", "直连补集",
                                     "v2fly/domain-list-community data/cn + ACL4SSR 精选表 + DuskWander87 ChinaDirect"))
     print(f"OK: SupplementA {len(layer_a)} -> {args.rules_dir}")
-    out_p = os.path.join(args.rules_dir, "SupplementP.list")
     print_layer_diff("SupplementP", out_p, layer_p)
     atomic_write_text(out_p, render(layer_p, "SupplementP（代理补集）", "代理补集",
                                     "ACL4SSR ProxyGFWlist/ProxyLite/ProxyMedia + GFWList"))
     print(f"OK: SupplementP {len(layer_p)} -> {args.rules_dir}")
-    out_ad = os.path.join(args.rules_dir, "SupplementAd.list")
     print_layer_diff("SupplementAd", out_ad, layer_ad)
     atomic_write_text(out_ad, render(layer_ad, "SupplementAd（去广告补充）", "去广告补充",
                                      "DuskWander87 Reject.list"))
     print(f"OK: SupplementAd {len(layer_ad)} -> {args.rules_dir}")
+    atomic_write_text(args.report_path, report_text)
+    print(f"OK: supplement-report.md -> {args.report_path}")
 
 
 if __name__ == "__main__":
