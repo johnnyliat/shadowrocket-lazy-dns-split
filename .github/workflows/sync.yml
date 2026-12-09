@@ -20,7 +20,7 @@ jobs:
     timeout-minutes: 15
     steps:
       - name: Checkout
-        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
         with:
           # 推送前可能需要 rebase 到最新远程，需要完整历史
           fetch-depth: 0
@@ -68,7 +68,7 @@ jobs:
       - name: Commit if changed
         run: |
           rm -rf upstream-lazy.conf upstream-sr_ad_only.conf
-          git add lazy-dns.conf lazy-dns-ad.conf rules manifest.json
+          git add lazy-dns.conf lazy-dns-ad.conf rules manifest.json supplement-report.md
           if git diff --cached --quiet; then
             echo "No changes from upstream."
             exit 0
