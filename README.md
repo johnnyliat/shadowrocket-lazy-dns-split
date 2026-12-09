@@ -131,7 +131,7 @@ flowchart LR
     F --> G["更新 manifest.json<br/>全部通过才提交发布"]
 ```
 
-- **每日构建**（[`sync.yml`](.github/workflows/sync.yml)）：每天 **09:07（北京时间）**自动跑一次。拉取上游后先跑单元测试，再同步 34 张规则表镜像、编译三张补集、生成两份配置；任一门禁失败直接中止，仓库保留上一版可用配置。
+- **每日构建**（[`sync.yml`](.github/workflows/sync.yml)）：每天 09:07（北京时间）自动跑一次。拉取上游后先跑单元测试，再同步 34 张规则表镜像、编译三张补集、生成两份配置；任一门禁失败直接中止，仓库保留上一版可用配置。
 - **补集怎么来**：候选来自 v2fly 国内域名数据、ACL4SSR、DuskWander87 与 GFWList，编译时减去全部已有判定，只留未被覆盖的；代理证据一票否决直连主张。
 - **核心门禁**：`check_no_resolve.py` 逐条扫描 IP 规则，除探针用的 `GEOIP,CN` 外全部带 `no-resolve`；`compile_supplement.py` 的波动守卫查实质不只查数量；`verify_routing.py` 对分流做独立回归验证。
 - **每周巡检**（[`health.yml`](.github/workflows/health.yml)）：检查全部上游与自托管链接可达性，并核对 `manifest.json` 里的 SHA256。
