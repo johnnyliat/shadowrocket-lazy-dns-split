@@ -1,4 +1,4 @@
-<h1 align="center">Shadowrocket 懒人配置 · DNS 防泄漏与国内外智能分流</h1>
+<h1 align="center">Shadowrocket 懒人配置 · DNS 国内外分流</h1>
 
 <p align="center">
   <a href="https://github.com/johnnyliat/shadowrocket-lazy-dns-split/actions/workflows/sync.yml"><img alt="每日同步" src="https://github.com/johnnyliat/shadowrocket-lazy-dns-split/actions/workflows/sync.yml/badge.svg"></a>
@@ -14,7 +14,9 @@
 
 ## 为什么用这个配置？
 
-基于上游懒人配置原版修改，保留原有分流规则及顺序，主要针对部分配置和细节进行优化，使其更适合个人长期日常使用。
+基于 [上游懒人配置](https://johnshall.github.io/Shadowrocket-ADBlock-Rules-Forever/lazy.conf) 修改，保留原有规则表及顺序，并针对 DNS 解析、规则覆盖和广告拦截进行优化，使其更适合个人长期日常使用。
+
+国内域名使用国内 DoH 解析，境外域名经代理处理，未知域名先通过代理 DoH 查询 IP，再根据 GEOIP 判断直连或代理。每日自动同步更新。
 
 | 对比项 | 上游原版 | 本仓库 |
 |---|---|---|
@@ -24,52 +26,44 @@
 | **境外域名** | 代理表显式代理，其余走 FINAL 全部代理 | 在原版表的基础上再补更多精准的国外域名，分流更精准 |
 | **未知域名** | 国内 DNS 查 IP，GEOIP 再判 | 先在代理里查出 IP，再按 IP 归属判，分流更精准、更省流量 |
 
-## 快速上手（3 分钟配好）
+## 选择版本
 
-> 需要 **Shadowrocket 2.2.92 或更新版本**。
+| 版本 | 内容 |
+|---|---|
+| 基础版 | 懒人配置 + DNS 分流 + 规则补全 |
+| 去广告版 | 基础版 + 内嵌广告拦截规则 |
 
-### 1. 导入（二选一）
+两个版本的 DNS 和分流逻辑一致，仅广告拦截规则不同。
 
 | 基础版 | 去广告版 |
 |:---:|:---:|
 | <img src="qrcode-raw.png" width="180" alt="基础版订阅二维码"> | <img src="qrcode-ad-raw.png" width="180" alt="去广告版订阅二维码"> |
 
-基础版订阅地址：
+**基础版订阅地址：**
 
-```
+```text
 https://raw.githubusercontent.com/johnnyliat/shadowrocket-lazy-dns-split/main/lazy-dns.conf
 ```
 
-去广告版订阅地址：
+**去广告版订阅地址：**
 
-```
+```text
 https://raw.githubusercontent.com/johnnyliat/shadowrocket-lazy-dns-split/main/lazy-dns-ad.conf
 ```
 
-- **扫码**：打开 Shadowrocket，点底部「配置」，点左上角扫码图标，对准上方二维码，按提示添加。
-- **地址**：点底部「配置」→「远程文件」→ 点右上角「+」，粘贴上方对应版本的订阅地址，确认。
+## 使用方法
+
+需要 Shadowrocket 2.2.92 或更高版本。
+
+1. 导入：扫码（打开 Shadowrocket，点底部「配置」，点左上角扫码图标，对准二维码）或复制订阅地址，在「配置 → 远程文件」右上角点「+」粘贴。
+2. 启用：在「远程文件」里点刚添加的地址，选「使用配置」，再到「本地文件」里点这个配置选中它。
+3. 回到首页，点「全局路由」选「配置」，打开顶部连接开关（首次会弹出系统 VPN 授权，按提示允许）。
 
 别在「首页」右上角扫码，那是导节点，导不进配置。
 
-### 2. 启用
+更新：「配置 → 远程文件」里点订阅地址，选「使用配置」，重新导入的就是最新版。
 
-1. 在「远程文件」里点刚添加的地址，选「使用配置」，配置会出现在上方的「本地文件」里。
-2. 在「本地文件」里点这个配置，选中它（行尾出现打勾标记，即正在使用）。
-3. 回到「首页」，点「全局路由」，选择「配置」。
-4. 打开「首页」顶部的连接开关；首次开启会弹出系统 VPN 授权，按提示允许。
-
-### 3. 更新
-
-「配置」→「远程文件」→ 点订阅地址 →「使用配置」，重新导入的就是最新版。
-
-## 两个版本
-
-| 版本 | 包含内容 | 适合谁 |
-|---|---|---|
-| **基础版** | 懒人配置 + DNS 防泄漏 + 直连 / 代理补集 | 只想分流，不想去广告 |
-| **去广告版** | 基础版 + 内嵌广告拦截 | 想顺手挡广告，不开 HTTPS 解密，不装脚本 |
-
-## 分流原理与 DNS 说明
+## 分流与 DNS 说明
 
 ```mermaid
 flowchart LR
@@ -98,6 +92,13 @@ flowchart LR
 5. `GEOIP,CN,DIRECT`：前面全没命中的未知域名，在这里按 IP 归属判
 6. `FINAL,PROXY,force-remote-dns`：兜底走代理
 
+**DNS 处理逻辑：**
+
+- 国内直连域名：使用阿里、腾讯双 DoH。
+- 未知域名：通过代理连接 Cloudflare、Google DoH 查询 IP，再根据 GEOIP 判断直连或代理。
+- 备用解析：使用国内双 DoH，不回落系统 DNS。
+- 境外代理流量：通过代理处理，最终兜底规则强制远端 DNS 解析。
+
 ### 为什么改 DNS
 
 原版 `dns-server` 是国内 DoH 加明文 IP，不走代理，`fallback-dns-server` 还是 `system`：未知域名查 IP 直接走国内解析，测漏站会看到阿里、腾讯。
@@ -122,6 +123,10 @@ flowchart LR
 - **去广告版个别 App 异常**：切回基础版对照，或在日志里排查 `REJECT` 记录。
 - **系统例外**：Apple / iCloud 保留 `server:system`，局域网和运营商 NAT（`100.64.0.0/10`）走旁路；部分 App 自带内置 DoH，会绕过客户端接管。
 
+## 自动更新
+
+通过 GitHub Actions 每日同步上游配置和规则源，自动编译补集、生成两个版本，并执行规则及 DNS 相关检查。每天 09:07（北京时间）自动跑一次。
+
 ## 技术架构与自动化构建（给折腾党看）
 
 成品和规则表全部由脚本自动生成，不人工手改成品：
@@ -136,7 +141,6 @@ flowchart LR
     F --> G["更新 manifest.json<br/>全部通过才提交发布"]
 ```
 
-- **每日构建**（[`sync.yml`](.github/workflows/sync.yml)）：每天 09:07（北京时间）自动跑一次。拉取上游后先跑单元测试，再同步 34 张规则表镜像、编译三张补集、生成两份配置；任一门禁失败直接中止，仓库保留上一版可用配置。
 - **补集怎么来**：候选来自 v2fly 国内域名数据、ACL4SSR、DuskWander87 与 GFWList，编译时减去全部已有判定，只留未被覆盖的；代理证据一票否决直连主张。
 - **核心门禁**：`check_no_resolve.py` 逐条扫描 IP 规则，除探针用的 `GEOIP,CN` 外全部带 `no-resolve`；`compile_supplement.py` 的波动守卫查实质不只查数量；`verify_routing.py` 对分流做独立回归验证。
 - **每周巡检**（[`health.yml`](.github/workflows/health.yml)）：检查全部上游与自托管链接可达性，并核对 `manifest.json` 里的 SHA256。
