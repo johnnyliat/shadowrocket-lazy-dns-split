@@ -9,7 +9,7 @@
 | 补集 | 条数 |
 |---|---:|
 | SupplementA（直连补集） | 70 |
-| SupplementP（代理补集） | 82 |
+| SupplementP（代理补集） | 83 |
 | SupplementAd（去广告补充） | 15 |
 
 ## 相对上一版
@@ -19,8 +19,9 @@
 无变化。
 
 ### SupplementP
-变化：+0 / -0
-无变化。
+变化：+1 / -0
+新增：
+- DOMAIN-SUFFIX,buygpt.pro
 
 ### SupplementAd
 变化：+0 / -0

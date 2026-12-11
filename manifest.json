@@ -13,18 +13,18 @@
       "sha256": "6805ebe4b95ed1a4638bf3d9c6417bd4aed0d3170cae781af1d6dcdd6a8cb957"
     },
     "sr_ad_only.conf": {
-      "lines": 57768,
-      "sha256": "775399761944b60f71d141a84ded985a811ccb180413214d6380f5ac81843538"
+      "lines": 58135,
+      "sha256": "2279b6d1f6b8d4f7cd3fb76c348a98e3304bfebf728385fe6947dfde0d0660df"
     }
   },
   "products": {
     "lazy-dns-ad.conf": {
-      "lines": 58133,
-      "sha256": "0629b776b1a39202bc3e400d62cf2ddcff46f932c8cd303b0378b6ca3684c146"
+      "lines": 58500,
+      "sha256": "9208604d71e0fa467a4f1e007ff154cd5a052267eb3580a964673790dbf1a4d5"
     },
     "lazy-dns.conf": {
       "lines": 410,
-      "sha256": "eec192b0b6ec60ef131a10b0e9cc213992897ebbb5f18619861562a31ff36417"
+      "sha256": "e51c5eda909ee506a426e6a2fad1d9c4bc5aa2283c6310da7a9c27eee8b80d3f"
     }
   },
   "rules": {
@@ -49,8 +49,8 @@
       "sha256": "aa076b1fde76a6054475442aeaca1d6e18b45e387b3fb9cc86763ce6d63b34e9"
     },
     "China.list": {
-      "lines": 109190,
-      "sha256": "c0c60fab453d07010d4fdec5d5afaedde11502d9d85270b1f654d5f388d1ef6b"
+      "lines": 109123,
+      "sha256": "f13e762bf0bba516bf29465c00631eaa209d294825b3c4c4cbec5e6782f28e1e"
     },
     "Disney.list": {
       "lines": 250,
@@ -145,8 +145,8 @@
       "sha256": "485f4b68db20198cedb90a6cb4647594248d6d6380145e6081e95b2e14439123"
     },
     "SupplementP.list": {
-      "lines": 86,
-      "sha256": "15a9713da4e0dd23a3b6564f9790cbf5c7d0c3795fcabb9a24b244fe5c657ca3"
+      "lines": 87,
+      "sha256": "7ef7db2aea396ce2cea43b1a768168d674c4c7bcb26d9d75697765b0ff42447e"
     },
     "Telegram.list": {
       "lines": 66,
