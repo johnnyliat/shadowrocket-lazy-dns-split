@@ -19,9 +19,8 @@
 无变化。
 
 ### SupplementP
-变化：+1 / -0
-新增：
-- DOMAIN-SUFFIX,buygpt.pro
+变化：+0 / -0
+无变化。
 
 ### SupplementAd
 变化：+0 / -0
