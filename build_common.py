@@ -46,6 +46,31 @@ SUPPLEMENT_P_URL = SELF_BASE + "rules/SupplementP.list"
 SUPPLEMENT_P_FILE = os.path.join(BASE, "rules", "SupplementP.list")
 SUPPLEMENT_AD_FILE = os.path.join(BASE, "rules", "SupplementAd.list")
 
+# 上游规则表策略的本仓库覆盖：SteamCN 是 Steam 中国及国内下载节点名单，
+# 成品与补集编译统一按 DIRECT 处理，避免大流量下载经代理节点转发。
+RULESET_POLICY_OVERRIDES = {"SteamCN.list": "DIRECT"}
+
+
+def effective_ruleset_policy(mirror_path, upstream_policy):
+    """返回规则表在本仓库成品中的实际策略。"""
+    return RULESET_POLICY_OVERRIDES.get(os.path.basename(mirror_path),
+                                        upstream_policy)
+
+
+def rewrite_ruleset_line(line, upstream_url, mirror_url):
+    """把上游 RULE-SET 行改引自托管镜像，并应用策略覆盖。
+
+    只接受精确的 RULE-SET,<url>,<DIRECT|PROXY> 三段形式；格式或策略
+    出现预期外变化即 fail，避免静默生成语义不明的成品。"""
+    parts = line.split(",")
+    if len(parts) != 3 or parts[0] != "RULE-SET" or parts[1] != upstream_url:
+        fail(f"规则表行格式与预期不一致: {line!r}")
+    upstream_policy = parts[2].strip().upper()
+    if upstream_policy not in ("DIRECT", "PROXY"):
+        fail(f"规则表策略不是 DIRECT/PROXY: {line!r}")
+    policy = effective_ruleset_policy(mirror_url, upstream_policy)
+    return f"RULE-SET,{mirror_url},{policy}"
+
 
 def atomic_write_text(path, text):
     """原子写出：先写同目录临时文件、落盘后再替换，写一半的进程中断不会
@@ -392,7 +417,7 @@ def apply_patches(lines, mirrors, dns_mode):
         if section == "[Rule]" and s.startswith("RULE-SET,"):
             url = s.split(",", 2)[1]
             if url in mirrors:
-                out.append(s.replace(url, mirrors[url], 1))
+                out.append(rewrite_ruleset_line(s, url, mirrors[url]))
                 mirror_hits[url] = mirror_hits.get(url, 0) + 1
             else:
                 out.append(raw)
@@ -421,6 +446,10 @@ def apply_patches(lines, mirrors, dns_mode):
         fail(f"镜像改写不完整，未改写的表: {sorted(set(mirrors) - set(mirror_hits))}（上游可能已增删规则表，先更新 mirrors.txt）")
     if any(v != 1 for v in mirror_hits.values()):
         fail("同一张规则表被改写了不止一次")
+    mirrored_names = [os.path.basename(url) for url in mirrors.values()]
+    for name in RULESET_POLICY_OVERRIDES:
+        if mirrored_names.count(name) != 1:
+            fail(f"策略覆盖表 {name} 在镜像清单中不是恰好一张")
     if missing:
         fail(f"锚点缺失，上游格式可能已变化，未打上的补丁: {sorted(missing)}")
     return out, local_rules, mirror_hits

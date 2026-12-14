@@ -11,7 +11,9 @@ import unittest
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
-from build_common import atomic_write_text, ip_rule_guard_status, validate_domain_value
+from build_common import (apply_patches, atomic_write_text,
+                          effective_ruleset_policy, ip_rule_guard_status,
+                          rewrite_ruleset_line, validate_domain_value)
 
 
 class TestIpRuleGuardStatus(unittest.TestCase):
@@ -134,6 +136,63 @@ class TestAtomicWriteText(unittest.TestCase):
             self.assertEqual(open(path, encoding="utf-8").read(), "two\n")
             leftovers = [n for n in os.listdir(d) if n.startswith(".tmp-")]
             self.assertEqual(leftovers, [])
+
+
+class TestRulesetPolicyOverride(unittest.TestCase):
+    UPSTREAM = ("https://raw.githubusercontent.com/SynlenceLab/SynlenceRule/"
+                "main/Rules/Shadowrocket/SteamCN/SteamCN.list")
+    MIRROR = ("https://raw.githubusercontent.com/johnnyliat/"
+              "shadowrocket-lazy-dns-split/main/rules/SteamCN.list")
+
+    def test_steamcn_rewritten_to_direct(self):
+        self.assertEqual(
+            rewrite_ruleset_line(f"RULE-SET,{self.UPSTREAM},PROXY",
+                                 self.UPSTREAM, self.MIRROR),
+            f"RULE-SET,{self.MIRROR},DIRECT")
+        self.assertEqual(effective_ruleset_policy("rules/SteamCN.list", "PROXY"),
+                         "DIRECT")
+
+    def test_other_ruleset_policy_preserved(self):
+        upstream = self.UPSTREAM.replace("SteamCN/SteamCN", "Steam/Steam")
+        mirror = self.MIRROR.replace("SteamCN", "Steam")
+        self.assertEqual(
+            rewrite_ruleset_line(f"RULE-SET,{upstream},PROXY",
+                                 upstream, mirror),
+            f"RULE-SET,{mirror},PROXY")
+
+    def _apply_fixture(self, ruleset_lines):
+        mirrors = {self.UPSTREAM: self.MIRROR}
+        lines = [
+            "[General]",
+            "dns-server = system",
+            "fallback-dns-server = system",
+            "ipv6 = true",
+            "# allow-dns-all =",
+            "tun-excluded-routes = 10.0.0.0/8",
+            "skip-proxy = 10.0.0.0/8",
+            "[Rule]",
+        ] + ruleset_lines + ["GEOIP,CN,DIRECT", "FINAL,PROXY"]
+        return apply_patches(lines, mirrors, "new")
+
+    def test_apply_patches_rewrites_steamcn(self):
+        out, _local, _hits = self._apply_fixture(
+            [f"RULE-SET,{self.UPSTREAM},PROXY"])
+        self.assertIn(f"RULE-SET,{self.MIRROR},DIRECT", out)
+
+    def test_apply_patches_missing_or_duplicate_steamcn_fails(self):
+        with self.assertRaises(SystemExit):
+            self._apply_fixture([])
+        line = f"RULE-SET,{self.UPSTREAM},PROXY"
+        with self.assertRaises(SystemExit):
+            self._apply_fixture([line, line])
+
+    def test_malformed_ruleset_line_fails(self):
+        for line in [f"RULE-SET,{self.UPSTREAM}",
+                     f"RULE-SET,{self.UPSTREAM},PROXY,extra",
+                     f"RULE-SET,{self.UPSTREAM},REJECT",
+                     "RULE-SET,https://example.com/SteamCN.list,PROXY"]:
+            with self.assertRaises(SystemExit, msg=line):
+                rewrite_ruleset_line(line, self.UPSTREAM, self.MIRROR)
 
 
 if __name__ == "__main__":

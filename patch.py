@@ -22,8 +22,8 @@
     1B 手动代理（custom-rules.txt 的 PROXY 规则）
     2  去广告（仅去广告版，本文件无此组）
     3  上游本地规则（原文件 [Rule] 里的字面规则，如 3 条 PROXY）
-    4/5  上游规则表 34 张（上游 RULE-SET，原版顺序：代理 20、直连 10、
-       代理 2、直连 2 交错，TikTok/Global/China/Lan 居尾）
+    4/5  上游规则表 34 张（上游 RULE-SET，保持原版顺序；SteamCN
+       按本仓库策略覆盖为 DIRECT，TikTok/Global/China/Lan 居尾）
     6  A 层补集 RULE-SET（SupplementA.list，常用直连补集）
     7  P 层补集 RULE-SET（SupplementP.list，代理补集；排在直连判定之后、
        GEOIP 之前，外国服务即使解析出国内 IP 也走代理）

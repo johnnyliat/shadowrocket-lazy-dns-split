@@ -236,8 +236,9 @@ class TestRulesetOrderFrozen(VerifierFixture):
             else:
                 runs.append([pol, 1])
         self.assertEqual([(p, n) for p, n in runs],
-                         [("PROXY", 20), ("DIRECT", 10), ("PROXY", 2),
-                          ("DIRECT", 3), ("PROXY", 1)])
+                         [("PROXY", 14), ("DIRECT", 1), ("PROXY", 5),
+                          ("DIRECT", 10), ("PROXY", 2), ("DIRECT", 3),
+                          ("PROXY", 1)])
 
     def test_current_order_passes(self):
         p = self._product_with(vr.EXPECTED_RULESET_SEQUENCE)

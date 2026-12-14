@@ -5,7 +5,7 @@
 #
 # 上游规则表来源：SynlenceLab/SynlenceRule（2026-12-03 起，Johnshall 的
 # lazy.conf 把全部 34 张表从 blackmatrix7/ios_rule_script 换到该仓库，
-# 顺序与策略与之前一致，仍为代理 20、直连 10、代理 2、直连 2）。
+# 顺序与上游策略与之前一致；成品中 SteamCN 另按本仓库覆盖改为 DIRECT）。
 # 全部为 Shadowrocket 格式，IP 类规则出厂即带 no-resolve，镜像时逐行
 # 照搬（断言保证零改动）；镜像的意义是让客户端取到的每一张表都等于
 # 构建时被 check_no_resolve.py 检查过的那一份，上游实时内容的变化

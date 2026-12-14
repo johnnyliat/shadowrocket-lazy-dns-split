@@ -86,7 +86,8 @@ import sys
 import time
 import urllib.request
 
-from build_common import atomic_write_text, validate_domain_value
+from build_common import (RULESET_POLICY_OVERRIDES, atomic_write_text,
+                          effective_ruleset_policy, validate_domain_value)
 
 BASE = os.path.dirname(os.path.abspath(__file__))
 
@@ -320,8 +321,9 @@ def load_mirrors(manifest_path):
 
 
 def load_earlier_coverage(lazy_path, ad_path, custom_path, manifest_path, rules_dir):
-    """重建成品中"补集之前"全部规则的域名覆盖：镜像表（按上游策略分
-    DIRECT/PROXY）+ 上游本地规则 + 手动规则 + 去广告表。补集的减法对着
+    """重建成品中"补集之前"全部规则的域名覆盖：镜像表（按成品实际策略分
+    DIRECT/PROXY，含 build_common 的策略覆盖）+ 上游本地规则 + 手动规则
+    + 去广告表。补集的减法对着
     这份覆盖算，算的是"成品实际已有判定"，不是某个源的理论覆盖。"""
     mirrors = load_mirrors(manifest_path)
     direct, proxy, manual, local, ad = Coverage(), Coverage(), Coverage(), Coverage(), Coverage()
@@ -337,6 +339,8 @@ def load_earlier_coverage(lazy_path, ad_path, custom_path, manifest_path, rules_
             continue
         m = RULESET_RE.match(s)
         if m:
+            if m.group(1) in policies:
+                fail(f"上游 RULE-SET 重复出现: {m.group(1)}")
             policies[m.group(1)] = m.group(2).strip().upper()
         elif not s.startswith(("GEOIP,", "FINAL,")):
             local.add_line(s)
@@ -351,6 +355,10 @@ def load_earlier_coverage(lazy_path, ad_path, custom_path, manifest_path, rules_
                      else local_proxy).add_line(s)
     if len(policies) != len(mirrors):
         fail(f"上游 RULE-SET 数 {len(policies)} 与 mirrors.txt 清单 {len(mirrors)} 不一致")
+    mirrored_names = [os.path.basename(path) for path in mirrors.values()]
+    for name in RULESET_POLICY_OVERRIDES:
+        if mirrored_names.count(name) != 1:
+            fail(f"策略覆盖表 {name} 在镜像清单中不是恰好一张")
     for url, policy in policies.items():
         if url not in mirrors:
             fail(f"上游规则表不在 mirrors.txt 清单内: {url}")
@@ -361,6 +369,7 @@ def load_earlier_coverage(lazy_path, ad_path, custom_path, manifest_path, rules_
             fail(f"镜像文件不存在（patch_lists.py 须先运行）: {path}")
         cov = Coverage()
         parse_rule_file(open(path, encoding="utf-8").read(), cov)
+        policy = effective_ruleset_policy(mirrors[url], policy)
         (direct if policy == "DIRECT" else proxy).merge(cov)
     if os.path.exists(custom_path):
         for lineno, raw in enumerate(open(custom_path, encoding="utf-8"), 1):
@@ -778,7 +787,8 @@ def build_supplement_report(layer_a, layer_p, layer_ad,
         out.append("| 手动规则 | 类型 | 结论 | 说明 |")
         out.append("|---|---|---|---|")
         for rule, label, verdict, note in manual_rows:
-            out.append(f"| `{rule.replace('|', '\\\\|')}` | {label} | {verdict} | {note} |")
+            escaped_rule = rule.replace('|', '\\\\|')
+            out.append(f"| `{escaped_rule}` | {label} | {verdict} | {note} |")
     return "\n".join(out) + "\n"
 
 

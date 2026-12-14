@@ -393,7 +393,7 @@ ANCHORS = [
 
 # ---------------- 规则集引用顺序（冻结序列，漂移即失败） ----------------
 # 格式: (文件名, 策略)，按 2026-11-15 上游 lazy.conf 的原版顺序冻结：
-# 代理 20 张、直连 10 张、代理 2 张、直连 2 张交错，补集 A/P 居尾。
+# 上游顺序不变，SteamCN 按本仓库策略覆盖为 DIRECT，补集 A/P 居尾。
 # 先命中先赢，顺序即权力等级：两张重叠的表调换位置会直接改成品语义，
 # 而生成器只按上游顺序原样引用——上游一旦重排，构建会静默采用。本序
 # 列是独立验证器的第二道锁：上游增删/重排/改策略都会使本检查失败，构
@@ -414,7 +414,7 @@ EXPECTED_RULESET_SEQUENCE = [
     ("Sony.list", "PROXY"),
     ("Nintendo.list", "PROXY"),
     ("Epic.list", "PROXY"),
-    ("SteamCN.list", "PROXY"),
+    ("SteamCN.list", "DIRECT"),
     ("Steam.list", "PROXY"),
     ("Game.list", "PROXY"),
     ("GitHub.list", "PROXY"),
