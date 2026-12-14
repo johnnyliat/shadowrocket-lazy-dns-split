@@ -10,21 +10,21 @@
     },
     "mirrors.txt": {
       "lines": 51,
-      "sha256": "6805ebe4b95ed1a4638bf3d9c6417bd4aed0d3170cae781af1d6dcdd6a8cb957"
+      "sha256": "3eba6e7eda1aab21d9ca38f93a163d9adfbff4fd9a3e1ad0e4aef272237efa9e"
     },
     "sr_ad_only.conf": {
-      "lines": 58813,
-      "sha256": "17ef776f436160e84a157ffdcedc085fae946145ce5e487f12be272d415e425a"
+      "lines": 59164,
+      "sha256": "d1d3e99345fb3411cbf4ff72b649540ff2c01be6773b57a6a75b0d8d19e43be8"
     }
   },
   "products": {
     "lazy-dns-ad.conf": {
-      "lines": 59178,
-      "sha256": "21c8da8428304feb46098f6b847ab17eec41041739d678b37bd9846f32827388"
+      "lines": 59529,
+      "sha256": "f74872dd8ab2d8bde27a32c52b225cf20ac5e462ab041e59e48a0cc037e7c4a6"
     },
     "lazy-dns.conf": {
       "lines": 410,
-      "sha256": "e51c5eda909ee506a426e6a2fad1d9c4bc5aa2283c6310da7a9c27eee8b80d3f"
+      "sha256": "b4b0f6e1394feeaa0477ffef69490cfd7b8aec6cc8e6ba65395f37c7106346a4"
     }
   },
   "rules": {
@@ -179,8 +179,8 @@
   },
   "scripts": {
     "build_common.py": {
-      "lines": 513,
-      "sha256": "e7eb2dd32a72d5733541c0a1283b24f342db752a01a31ac0cc8c9cc689f994a0"
+      "lines": 542,
+      "sha256": "ccfb672cc08f0c76f66c80f6ac83f1f5e572670e2acab69dfecc8d227a469342"
     },
     "build_manifest.py": {
       "lines": 88,
@@ -191,12 +191,12 @@
       "sha256": "b3c23600ed1c301a16aa63f0a3600f458ed959d238d73d69754866a904ce8299"
     },
     "compile_supplement.py": {
-      "lines": 1114,
-      "sha256": "f0b45fe059d151f14c224d76f917d8cb292e4c65f7a22e98d69ea3a6a343a88c"
+      "lines": 1124,
+      "sha256": "f5fbc4b09a7063af988df721afa0d50de00bd0681a0149b1bad9db668a8d7c1d"
     },
     "patch.py": {
       "lines": 186,
-      "sha256": "617bfdaf35c380913f22b03c744b9a83daa5c2a34552ef85d2101a3f3711b93f"
+      "sha256": "a6f71ee435baae2789fe37dfd247f6bcb65f62a0f55d961ee1a6efcea7914e83"
     },
     "patch_ad.py": {
       "lines": 287,
@@ -208,13 +208,13 @@
     },
     "verify_routing.py": {
       "lines": 678,
-      "sha256": "07e59b7e658f58326bf7e3a5a794a64dc5046455dd3863c93faa2c9411ea4332"
+      "sha256": "c568646b93391123fe50e0911a60647135d3efd40868ff198a5be5b108ffa6d3"
     }
   },
   "tests": {
     "test_build_common.py": {
-      "lines": 140,
-      "sha256": "576af99922903550e502f118a83158596952edd49466ee0cc0aabd24c1d068b7"
+      "lines": 199,
+      "sha256": "09d5a2d05a1d5b93ec63ce9b820c6a6f1e968a65d8a1f15565792d0d3ce990b9"
     },
     "test_gfwlist.py": {
       "lines": 54,
@@ -237,8 +237,8 @@
       "sha256": "551c0ff5716edddbdebb114c8e291a0978dc70514f9e832344b1528817d2ace8"
     },
     "test_verifier_matcher.py": {
-      "lines": 281,
-      "sha256": "0be10cc5f3541a9f599fc1ce48cebecab0197e608b576b2d7b93bc0f3d618e29"
+      "lines": 282,
+      "sha256": "bcd37e4380320947efb77d0e52bced72e6f6aa50b7e2cdc3021b5e1201fcc8b5"
     }
   },
   "version": 1,
