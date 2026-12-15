@@ -13,14 +13,14 @@
       "sha256": "3eba6e7eda1aab21d9ca38f93a163d9adfbff4fd9a3e1ad0e4aef272237efa9e"
     },
     "sr_ad_only.conf": {
-      "lines": 59164,
-      "sha256": "d1d3e99345fb3411cbf4ff72b649540ff2c01be6773b57a6a75b0d8d19e43be8"
+      "lines": 56939,
+      "sha256": "a8eb301ddffd3f3aa862938c9942488be2172ea7cd0483e9055acf95b7f2c968"
     }
   },
   "products": {
     "lazy-dns-ad.conf": {
-      "lines": 59529,
-      "sha256": "f74872dd8ab2d8bde27a32c52b225cf20ac5e462ab041e59e48a0cc037e7c4a6"
+      "lines": 57304,
+      "sha256": "563ba0dbd45a62d895a3a60b574221d0696e5374c438f7851f529725ba6f9c8b"
     },
     "lazy-dns.conf": {
       "lines": 410,
@@ -29,8 +29,8 @@
   },
   "rules": {
     "AI.list": {
-      "lines": 291,
-      "sha256": "760d51a96fbccabe33da8aeeda335e47359cb998d5deff238d1c9402b6aa71e9"
+      "lines": 292,
+      "sha256": "72d9acc086d2052068f15abdf87ee0990f048cd1b8c0d05e6871426f93e6f07a"
     },
     "Amazon.list": {
       "lines": 286,
@@ -85,8 +85,8 @@
       "sha256": "5073aa8ea637bccd150a2defb98b184a15a1bd9e1e83a2527496321861b8a86c"
     },
     "Google.list": {
-      "lines": 910,
-      "sha256": "24c0b9c8067eb05210c50ce2985176b7b2cb95b0e3f14383a7de3365a5d55f1e"
+      "lines": 913,
+      "sha256": "5d703d820ba36c6bdfb8148a59e409087775bf6e93d9b65885d8435d338be916"
     },
     "HBO.list": {
       "lines": 105,
@@ -169,8 +169,8 @@
       "sha256": "83d90f1a7e88d2696c4e5e01bea3e3a944bbe57685e68d20c833da1130d0a52a"
     },
     "YouTube.list": {
-      "lines": 209,
-      "sha256": "3946e6c80d8770604a07503f163eae8d6ab4f23303f65ffb9f954fc5f7966707"
+      "lines": 210,
+      "sha256": "e7d426579a084e4ca56a54f10b88bcc79808315c16075c8a85f48fcda71f5a45"
     },
     "Zhihu.list": {
       "lines": 22,
