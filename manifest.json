@@ -13,14 +13,14 @@
       "sha256": "3eba6e7eda1aab21d9ca38f93a163d9adfbff4fd9a3e1ad0e4aef272237efa9e"
     },
     "sr_ad_only.conf": {
-      "lines": 57294,
-      "sha256": "350bdadcc7d1685d6d78dbb1081290902d17400fe5b4901a8f0a34d1e7db6c82"
+      "lines": 57693,
+      "sha256": "6b5aef5db3d7a280612d8cfcdf6050c9ba342653557f2adf373d75d04db21010"
     }
   },
   "products": {
     "lazy-dns-ad.conf": {
-      "lines": 57659,
-      "sha256": "97de2469500db09767c0ae837f642ea3f9095aec785f5e0dac698cf8010cdeb4"
+      "lines": 58058,
+      "sha256": "a0bc307923ad48238667d53579a95966da91d334bf3f048103a4fea9437ac3ee"
     },
     "lazy-dns.conf": {
       "lines": 410,
@@ -29,8 +29,8 @@
   },
   "rules": {
     "AI.list": {
-      "lines": 293,
-      "sha256": "5b9df73c0b031d30ff19ea6b87072564ff5c85e16d5f6c3d350509c9bb93e55c"
+      "lines": 295,
+      "sha256": "6857ea15c58a630610e3b1a6eef4f5a59c86fffdb10b066e79961a385bf258b6"
     },
     "Amazon.list": {
       "lines": 286,
@@ -49,8 +49,8 @@
       "sha256": "aa076b1fde76a6054475442aeaca1d6e18b45e387b3fb9cc86763ce6d63b34e9"
     },
     "China.list": {
-      "lines": 108955,
-      "sha256": "1ae03d75fb709ed2fa9990a426b9486ca37f18a1235672b1fc27b9ac8152429d"
+      "lines": 109045,
+      "sha256": "a66f89230f9976b72bef789f1c7c4e320304e309f8981536ea506193c133d58b"
     },
     "Disney.list": {
       "lines": 250,
