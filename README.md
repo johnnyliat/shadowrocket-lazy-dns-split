@@ -209,3 +209,5 @@ flowchart LR
 **许可范围**：本仓库原创的构建、校验脚本与文档采用 [MIT License](LICENSE) 开源；上游规则与衍生/镜像内容仍遵循各自原项目许可证，使用或二次分发时请保留必要署名并自行核对上游要求。
 
 </details>
+
+本项目链接认可 [LINUX DO](https://linux.do)、[NodeSeek](https://www.nodeseek.com/)、[NodeLoc](https://www.nodeloc.com/)、[SB](https://sb.sb/) 社区，并在社区分享与交流。
