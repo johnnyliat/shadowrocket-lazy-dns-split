@@ -9,7 +9,7 @@
 | 补集 | 条数 |
 |---|---:|
 | SupplementA（直连补集） | 70 |
-| SupplementP（代理补集） | 84 |
+| SupplementP（代理补集） | 85 |
 | SupplementAd（去广告补充） | 15 |
 
 ## 相对上一版
@@ -21,7 +21,7 @@
 ### SupplementP
 变化：+1 / -0
 新增：
-- DOMAIN-SUFFIX,mobilism.org
+- DOMAIN-SUFFIX,itsacg.com
 
 ### SupplementAd
 变化：+0 / -0
