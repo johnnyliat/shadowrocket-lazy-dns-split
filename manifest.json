@@ -13,14 +13,14 @@
       "sha256": "3eba6e7eda1aab21d9ca38f93a163d9adfbff4fd9a3e1ad0e4aef272237efa9e"
     },
     "sr_ad_only.conf": {
-      "lines": 58432,
-      "sha256": "548d5559a49ddc1b451de9437fae13fa9876672b4b6267a3069e3660788f8edf"
+      "lines": 58729,
+      "sha256": "75ab8d88950b3522ef7041071b6833812a4afb7e82d5ddee93ab06eb7399d9b0"
     }
   },
   "products": {
     "lazy-dns-ad.conf": {
-      "lines": 58797,
-      "sha256": "8066f2a2016cfdbdedf66cac0588db55e196fd54cd99d3c9116e69060d23f2bb"
+      "lines": 59094,
+      "sha256": "096881ed47fb1a88ffde811c26fe92d70347f8686ce1189b29ecbbaa146bf10d"
     },
     "lazy-dns.conf": {
       "lines": 410,
@@ -29,8 +29,8 @@
   },
   "rules": {
     "AI.list": {
-      "lines": 295,
-      "sha256": "6857ea15c58a630610e3b1a6eef4f5a59c86fffdb10b066e79961a385bf258b6"
+      "lines": 304,
+      "sha256": "459a46e05082abf3eeda4f2b2ab88e7679b457ebda5013da55fe37163e0eb712"
     },
     "Amazon.list": {
       "lines": 286,
