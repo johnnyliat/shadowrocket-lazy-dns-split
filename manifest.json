@@ -13,14 +13,14 @@
       "sha256": "3eba6e7eda1aab21d9ca38f93a163d9adfbff4fd9a3e1ad0e4aef272237efa9e"
     },
     "sr_ad_only.conf": {
-      "lines": 58729,
-      "sha256": "75ab8d88950b3522ef7041071b6833812a4afb7e82d5ddee93ab06eb7399d9b0"
+      "lines": 59094,
+      "sha256": "0e0d49f1515c0a551331a347599f297f6ca4fae44f11bd2777d84d182d2dd8b0"
     }
   },
   "products": {
     "lazy-dns-ad.conf": {
-      "lines": 59094,
-      "sha256": "096881ed47fb1a88ffde811c26fe92d70347f8686ce1189b29ecbbaa146bf10d"
+      "lines": 59459,
+      "sha256": "707e9fbe1e516a022bbef2317fae85e5b9c015b800190d40a4bf87740c848587"
     },
     "lazy-dns.conf": {
       "lines": 410,
@@ -49,8 +49,8 @@
       "sha256": "aa076b1fde76a6054475442aeaca1d6e18b45e387b3fb9cc86763ce6d63b34e9"
     },
     "China.list": {
-      "lines": 108686,
-      "sha256": "ff46e7519ecaea63caf647536122812b310ae551a1e2da8f93ef84bac3ed9fa2"
+      "lines": 108593,
+      "sha256": "cff7b192b436877f3bb147eb42edbe866a7c374705b6dca15b7c3de8e6caba19"
     },
     "Disney.list": {
       "lines": 250,
@@ -73,8 +73,8 @@
       "sha256": "d0b638b5c6beeb324755ac00580dcdca84ccc129c537bea20dbe8b352680ace7"
     },
     "Game.list": {
-      "lines": 1206,
-      "sha256": "f6fc7dda9929c99526abb654e396f364043fad8282b6bf8896803e11e5179c09"
+      "lines": 1228,
+      "sha256": "61190a422f234051b07ac7841320593d9b11713d284d38d5b4a63b607dc39259"
     },
     "GitHub.list": {
       "lines": 79,
