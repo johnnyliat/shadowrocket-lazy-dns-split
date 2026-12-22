@@ -8,15 +8,16 @@
 
 | 补集 | 条数 |
 |---|---:|
-| SupplementA（直连补集） | 70 |
+| SupplementA（直连补集） | 69 |
 | SupplementP（代理补集） | 85 |
 | SupplementAd（去广告补充） | 15 |
 
 ## 相对上一版
 
 ### SupplementA
-变化：+0 / -0
-无变化。
+变化：+0 / -1
+删掉：
+- DOMAIN-SUFFIX,aihot.virxact.com
 
 ### SupplementP
 变化：+0 / -0
@@ -28,7 +29,7 @@
 
 ## 实质丢失（A 层被减条目中失去直连覆盖的）
 
-无。
+- DOMAIN-SUFFIX,aihot.virxact.com
 
 ## 手动规则重叠检查
 
