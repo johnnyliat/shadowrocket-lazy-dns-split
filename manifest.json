@@ -13,14 +13,14 @@
       "sha256": "3eba6e7eda1aab21d9ca38f93a163d9adfbff4fd9a3e1ad0e4aef272237efa9e"
     },
     "sr_ad_only.conf": {
-      "lines": 59464,
-      "sha256": "fde50243b7e375a07d3152f33e2c858bdf293794c679560ec5cb48aa08fa1293"
+      "lines": 59828,
+      "sha256": "754ce5516c1f7dee4d7e19710d1ca8a59a7626506c9e22661db2557a2d52a1ca"
     }
   },
   "products": {
     "lazy-dns-ad.conf": {
-      "lines": 59829,
-      "sha256": "c528b76e6b02c265b706c2e7b6c2d80349b9c03a4a240f4d3bc9211b97e84bb5"
+      "lines": 60193,
+      "sha256": "6b201f452226ec86ba2adceb0ef3347f3aefd673fbd707b7f26d84c90a2fa8df"
     },
     "lazy-dns.conf": {
       "lines": 410,
@@ -49,8 +49,8 @@
       "sha256": "aa076b1fde76a6054475442aeaca1d6e18b45e387b3fb9cc86763ce6d63b34e9"
     },
     "China.list": {
-      "lines": 108593,
-      "sha256": "cff7b192b436877f3bb147eb42edbe866a7c374705b6dca15b7c3de8e6caba19"
+      "lines": 108547,
+      "sha256": "b13dc97de3e68ebc4aafd32ae56f0aa5b93a006af0d9901dc89c562dbbba4cef"
     },
     "Disney.list": {
       "lines": 250,

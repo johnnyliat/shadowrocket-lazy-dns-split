@@ -15,9 +15,8 @@
 ## 相对上一版
 
 ### SupplementA
-变化：+0 / -1
-删掉：
-- DOMAIN-SUFFIX,aihot.virxact.com
+变化：+0 / -0
+无变化。
 
 ### SupplementP
 变化：+0 / -0
@@ -29,7 +28,7 @@
 
 ## 实质丢失（A 层被减条目中失去直连覆盖的）
 
-- DOMAIN-SUFFIX,aihot.virxact.com
+无。
 
 ## 手动规则重叠检查
 
