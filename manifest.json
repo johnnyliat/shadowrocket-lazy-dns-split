@@ -13,14 +13,14 @@
       "sha256": "3eba6e7eda1aab21d9ca38f93a163d9adfbff4fd9a3e1ad0e4aef272237efa9e"
     },
     "sr_ad_only.conf": {
-      "lines": 59828,
-      "sha256": "754ce5516c1f7dee4d7e19710d1ca8a59a7626506c9e22661db2557a2d52a1ca"
+      "lines": 59810,
+      "sha256": "a92aeefaae595eba24bc9cced6bb6c7d135b7c27b316222dfa73f9e89d441aae"
     }
   },
   "products": {
     "lazy-dns-ad.conf": {
-      "lines": 60193,
-      "sha256": "6b201f452226ec86ba2adceb0ef3347f3aefd673fbd707b7f26d84c90a2fa8df"
+      "lines": 60175,
+      "sha256": "4f9c40234a878184c32729ca7ce78168135e4a3109df7a377d47216909e0fbd4"
     },
     "lazy-dns.conf": {
       "lines": 410,
@@ -41,8 +41,8 @@
       "sha256": "06c9fb36e23bd020ce1a69dd12f032d7da23f4dd92ae1ded24db367499f6cb38"
     },
     "Baidu.list": {
-      "lines": 299,
-      "sha256": "fae80d8e4b93f98dae6060a8a369a468f55bacb253694dce723bc483aaf4fc6b"
+      "lines": 303,
+      "sha256": "525f199a391cde31e2c5642acc5233c2c234dc2c01723ffd9198c212360ba235"
     },
     "BiliBili.list": {
       "lines": 147,
