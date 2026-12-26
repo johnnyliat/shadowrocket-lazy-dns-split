@@ -13,18 +13,18 @@
       "sha256": "3eba6e7eda1aab21d9ca38f93a163d9adfbff4fd9a3e1ad0e4aef272237efa9e"
     },
     "sr_ad_only.conf": {
-      "lines": 60163,
-      "sha256": "bbae7f87ab8dfe21a5cc4aa8a508770b7d548fe25beb1c251e7b2ce19c0bc905"
+      "lines": 60517,
+      "sha256": "e2e938b33803b67e03a32333afc91acf8d88282d3b1ecdbb6741704e8ec963e0"
     }
   },
   "products": {
     "lazy-dns-ad.conf": {
-      "lines": 60528,
-      "sha256": "0174be75a4e6fcceb47a44d4a6b859f455e77a792fb15784b85e9b1570caef56"
+      "lines": 60882,
+      "sha256": "17829e63f1ac4dec70cb8a520b483fe5d2d8086991a591da62e226dd1ca1e38d"
     },
     "lazy-dns.conf": {
       "lines": 410,
-      "sha256": "dc40c1046792a4dd943098ad681c411b3c16df5c096f41a3cc8b85b0099e8889"
+      "sha256": "3f4f3a9b7b6a6837fa4015c1efcaf55edbde447d68cb4ccceae50a39174410af"
     }
   },
   "rules": {
@@ -145,8 +145,8 @@
       "sha256": "485f4b68db20198cedb90a6cb4647594248d6d6380145e6081e95b2e14439123"
     },
     "SupplementP.list": {
-      "lines": 89,
-      "sha256": "2d1619216e7251406c39b74177289bc4caa65e3038047fa0d4440c38bac39162"
+      "lines": 90,
+      "sha256": "1e43beb00099288c54ce218093b8354fcdd946e34ebcf37ef6dd0d38292c3af6"
     },
     "Telegram.list": {
       "lines": 66,
